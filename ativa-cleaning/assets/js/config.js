@@ -42,24 +42,33 @@ window.ATIVA = {
   // Fotos novas: coloque em assets/img/gallery/ e acrescente { src: 'assets/img/gallery/arquivo.jpg', caption: 'Texto' }.
   gallery: [
     { label: 'House cleaning', photos: [
-      { src: 'assets/img/job-kitchen.jpg', caption: 'Kitchen' },
-      { src: 'assets/img/job-oven.jpg', caption: 'Oven' },
-      { src: 'assets/img/job-shower.jpg', caption: 'Bathroom' },
-      { src: 'assets/img/clean-rangehood.jpg', caption: 'Splashback' },
-      { src: 'assets/img/job-fridge.jpg', caption: 'Fridge' }
+      { src: 'assets/img/gallery/house-4.jpg', caption: 'Kitchen' },
+      { src: 'assets/img/gallery/house-1.jpg', caption: 'Bathroom' },
+      { src: 'assets/img/gallery/house-3.jpg', caption: 'Kitchen' },
+      { src: 'assets/img/gallery/house-5.jpg', caption: 'Cooktop' },
+      { src: 'assets/img/gallery/house-2.jpg', caption: 'Sink' }
     ] },
-    { label: 'Carpet cleaning', photos: [] },
-    { label: 'Spring cleaning', photos: [] },
+    { label: 'Carpet cleaning', photos: [
+      { src: 'assets/img/gallery/carpet-1.jpg', caption: 'Bedroom carpet' },
+      { src: 'assets/img/gallery/carpet-3.jpg', caption: 'Living room carpet' },
+      { src: 'assets/img/gallery/carpet-2.jpg', caption: 'Carpet cleaning' }
+    ] },
+    { label: 'Spring cleaning', photos: [
+      { src: 'assets/img/gallery/spring-2.jpg', caption: 'Oven' },
+      { src: 'assets/img/gallery/spring-3.jpg', caption: 'Oven door' },
+      { src: 'assets/img/gallery/spring-1.jpg', caption: 'Blinds' }
+    ] },
     { label: 'Commercial cleaning', photos: [] },
     { label: 'End of lease', photos: [
-      { src: 'assets/img/job-living.jpg', caption: 'Living area' },
+      { src: 'assets/img/gallery/end-of-lease-1.jpg', caption: 'Living area' },
       { src: 'assets/img/job-bedroom.jpg', caption: 'Bedroom' },
       { src: 'assets/img/job-kitchen-window.jpg', caption: 'Kitchen sink' }
     ] },
     { label: 'Window cleaning', photos: [
-      { src: 'assets/img/job-window-outside.jpg', caption: 'Exterior windows' },
-      { src: 'assets/img/job-window-inside.jpg', caption: 'Glass & frames' },
-      { src: 'assets/img/job-kitchen-window.jpg', caption: 'Kitchen window' }
+      { src: 'assets/img/gallery/windows-2.jpg', caption: 'Sliding doors' },
+      { src: 'assets/img/gallery/windows-1.jpg', caption: 'Exterior windows' },
+      { src: 'assets/img/gallery/windows-4.jpg', caption: 'Glass doors' },
+      { src: 'assets/img/gallery/windows-3.jpg', caption: 'Exterior windows' }
     ] }
   ],
 
