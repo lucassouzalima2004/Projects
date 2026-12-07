@@ -42,24 +42,20 @@ em "Falta chegar", logo abaixo.
 - Chamada final, rodapé (residencial, comercial & extras, contatos, horário e link da política de cancelamento),
   barra fixa no celular, prévia do link no WhatsApp, dados para o Google e página 404.
 
-## Falta chegar (anexos do e-mail da cliente)
+## Falta chegar
 
-Os anexos ficaram no Gmail do Lucas. Quando chegarem, é só colocar cada um no lugar abaixo (mesmo nome) e fazer push:
+Os anexos do e-mail da Julia (11/11) já estão no site: foto 1 no topo (`hero-1*.jpg`), antes/depois 2.1/2.2 e
+3.1/3.2 (`before-1/after-1`, `before-2/after-2`), fotos da galeria (`assets/img/gallery/`, ligadas em `gallery` no
+`config.js`) e a política de cancelamento (`assets/docs/cancellation-policy.pdf`, com resumo no FAQ).
 
-| Arquivo da cliente | Onde colocar | Observação |
-| --- | --- | --- |
-| `1.jpeg` (nova foto do topo, no lugar da Julia com a Dan) | `assets/img/hero-team.jpg` (em pé, 1000×1250) e `assets/img/hero-team-wide.jpg` (horizontal, 1440×900) | duas versões recortadas da mesma foto |
-| `2.1.jpeg` / `2.2.jpeg` (antes / depois) | `assets/img/before-1.jpg` / `assets/img/after-1.jpg` | o de arrastar: as duas fotos precisam ter o mesmo enquadramento |
-| `3.1.PNG` / `3.2.PNG` (antes / depois) | `assets/img/before-2.jpg` / `assets/img/after-2.jpg` | converter para JPG |
-| Galeria: House cleaning 1-5, House Cleaning 2, End of lease 1, Spring Cleaning 1-3, carpet cleaning 1-3, windows 1-4 | `assets/img/gallery/` | acrescentar cada uma na aba certa em `gallery` (`config.js`); as abas Carpet, Spring e Commercial aparecem sozinhas quando tiverem fotos |
-| `Cancelation Policy - Ativa Cleaning Services.pdf` | `assets/docs/cancellation-policy.pdf` | os links (FAQ e rodapé) aparecem sozinhos |
-| `mapa.jpeg` + lista de bairros | `serviceArea.suburbs` em `config.js` | um pino por bairro: `{ name, lat, lng }` |
-| Texto de apoio do topo (Danubia) | `index.html`, procure `TEXTO PROVISÓRIO` | |
+Ainda falta:
 
-Fotos da aba Extras: hoje são de janelas; trocar em `#panel-extras` no `index.html` quando houver fotos de carpete/vapor.
-
-Ainda para confirmar com o Roni: se o horário 8:30am – 4:30pm é de segunda a sexta; o WhatsApp no mesmo número do
-telefone; o ID do Meta Pixel; e se pode mostrar a foto da equipe na frente da Eden Academy (cliente).
+- [ ] **Lista de bairros** (a Julia disse que mandaria): entram como pinos em `serviceArea.suburbs` no `config.js`,
+      no estilo do `mapa.jpeg` que ela mandou.
+- [ ] **Texto de apoio do topo** (Danubia): no `index.html`, procure `TEXTO PROVISÓRIO`.
+- [ ] **Fotos de limpeza comercial**: a aba "Commercial cleaning" da galeria aparece sozinha quando tiver fotos.
+- [ ] Ligar o domínio `ativacleaning.com.au` (veja "Publicar"): hoje o DNS está na Hostinger, apontando para o
+      WordPress antigo.
 
 ## Ver no computador
 
