@@ -86,6 +86,32 @@ Na mesma publicação, a rolagem foi acertada (medida com `_ferramentas/scroll-f
 - O pontinho do "Aperto ora" pulsa 4 vezes e para: em loop, repintava o cabeçalho o tempo todo (25% de quadros ruins com a pizzaria aberta).
 - Depois: computador 1,8% e celular 2,5% na home; as outras páginas entre 1,6% e 4,8%.
 
+Em 22/12 ele mandou uma lista grande (feita com o Claude dele, "sostituisce i precedenti"). O que entrou:
+
+- **Horários**: telefone e reservas desde as 17:00; retirada e entrega ter–sex e dom 18:30–21:30, sáb 18:30–22:00, segunda fechado.
+  Frase "Prenota dalle 17:00, gusta dalle 18:30". O aviso automático mudou (ver `openStatus` no `app.js`): antes das 17:00
+  "Prenota dalle 17:00 · pizze dalle 18:30"; 17:00–18:30 "Prenotazioni aperte · pizze dalle 18:30"; aberto "Aperto ora · fino alle 21:30"
+  (sábado 22:00); fechado "Chiuso · riapre …". Dias fechados fora da regra ficam em `CONFIG.closedDates` (hoje só `2026-12-25`).
+- **Aviso das festas** ("25 dicembre chiuso…"): elementos com `data-until="2027-01-02"` somem sozinhos nesse dia (pode apagar do HTML depois).
+- **35 preços** novos (menu, carrossel da home e o bloco `Menu` do `<head>`), **Zucchina al tartufo** e **Bosco cremoso** (sem foto, até o Carlos mandar),
+  seção **Menu Combo** no topo do menu e os **acréscimos das massas** nos cartões dos impastos.
+- **Contadores do menu** (abas e filtros): o `app.js` conta sozinho o que está na página (antes estavam errados).
+- **Zonas**: saiu Borgo Venezia; tabela com custo e pedido mínimo por zona na `/consegna/`, a mesma lista na home e no FAQ, e a pergunta nova "Quanto costa la consegna?".
+- **Páginas por bairro** (`/pizza-a-domicilio-<bairro>-verona/`, 6): geradas por `tools/quartieri.py` a partir da consegna e do menu.
+  **Mudou preço ou pizza no menu? Rode `python3 tools/quartieri.py` de novo.** Os textos usam só fatos conferidos (a pizzaria fica em Santa Lucia;
+  distâncias em linha reta medidas no OpenStreetMap).
+- **Títulos, descrições e h1** exatamente como ele mandou. O h1 é o sobretítulo pequeno (mesmo visual); o título grande virou `<p class="… hero-title|page-title">`.
+  "fatta come si deve" continua na home (o workflow confere essa frase).
+- **Título e texto do topo aparecem na hora** (só sobem 16 px, sem começar invisíveis), por causa do LCP.
+- **JSON-LD**: `Restaurant` igual na home e no contatti, com `@id` absoluto, fotos, `areaServed` com as 18 zonas e sem `aggregateRating`; breadcrumbs com endereço completo.
+- **Place ID novo** do Google Maps (`ChIJe0cR-M_hgUcRgxW8mnqbGdE`) em todos os links; "più di 420 recensioni"; "oggi" com espaço;
+  brie, prosciutto cotto, würstel, ingredientes da Giulietta/Golosa/Bontà, "Punto Pizza su Facebook", aviso de glúten nas massas.
+- **http e www** redirecionam (301) para `https://puntopizzaverona.it`: o workflow agora publica um Worker pequeno na frente das páginas
+  (`worker.js` gerado no passo "Montar o site"; fotos, CSS e fontes não passam por ele).
+- **Privacy**: rascunho em `tools/bozze/privacy-bozza.html` (não vai para o ar). Só publicar depois do OK do Carlos com os dados que faltam
+  (razão social, e-mail de privacidade, quem cuida do app). Aí vira `/privacy/` com link no rodapé.
+- Cópia do site antes das mudanças: tag `sito-prima-22-12-2026` no Git.
+
 ## O que tem no site
 
 **Home** (`index.html`):
@@ -148,18 +174,21 @@ filtros, busca, "Scegli per me", abas, as zonas de entrega, nenhum link para o J
 - [ ] **AIC**: confirmar que a adesão ao programa Alimentazione Fuori Casa está em dia e que ele pode usar o logo da AIC no site (o logo foi vetorizado da imagem que ele mandou; se a AIC mandou o arquivo oficial, melhor usar esse).
 - [ ] **"Única pizzaria delivery de Verona na AIC"**: ele disse isso no áudio, mas **não está no site**. Uma frase de "única" precisa ser verdade e dá para conferir na lista de locais da AIC (app AiC Mobile). Se ele confirmar, dá para acrescentar.
 - [x] **Massas**: classico, integrale, ai cereali con carbone vegetale e senza glutine, com os textos do Carlos.
-- [ ] Ainda sobre as massas: o menu do app não mostra as massas por item. Todas as pizzas aceitam as 4 massas? Tem acréscimo?
+- [x] Acréscimos das massas: doppia pasta +1,50; integrale e carbone +1,80 (com doppia pasta +3,00 a massa); senza glutine +3,00, só pizza normal e nunca nas baby (Carlos, 22/12).
 - [x] **Senza glutine**: o texto dos cartões (espaço dedicado, ingredientes e utensílios, **forno dedicado**) e o aviso para celíacos são do próprio Carlos (17/10).
 - [x] Pizzas normais e sem glúten no mesmo pedido: sim (resposta do próprio Carlos na pergunta frequente).
-- [ ] **Horário**: terça a domingo 17:00–21:30, segunda fechado (do site antigo). Confirmar.
-- [x] **Zona de entrega**: as zonas que o Carlos listou (17/10). Falta saber: tem taxa de entrega e pedido mínimo? (hoje o site não fala disso)
+- [x] **Horário**: telefone desde as 17:00; retirada e entrega ter–sex e dom 18:30–21:30, sáb 18:30–22:00; segunda fechado (Carlos, 22/12).
+- [x] **Zona de entrega**: 18 zonas com custo e pedido mínimo (Carlos, 22/12).
 - [ ] **Fotos do método** (massa, farinha, molho): são quadros de clipes gratuitos do Mixkit, não da cozinha dele. A pizza de mortadela do passo 4 é dos anúncios dele, mas não está no menu do app. Se ele mandar vídeos ou fotos da cozinha, troca.
 - [ ] **Promoção de 5 €** no primeiro pedido pelo app: continua valendo?
-- [x] **Nota do Google**: "4,6 · più di 411 recensioni" (número que ele passou em 23/11). Fica em dois lugares da `index.html`: no topo (`class="trust"`) e no `data-count` da seção Recensioni.
+- [x] **Nota do Google**: "4,6 · più di 420 recensioni" (Carlos, 22/12; a ficha tinha 426). Fica em dois lugares da `index.html`: no topo (`class="trust"`) e no `data-count` da seção Recensioni.
 - [ ] **Avaliações**: as 6 são reais, do banner de avaliações do site antigo; sobrenomes abreviados.
 - [ ] **"Chi siamo"**: texto curto feito só com o que sabemos. Pedir a história dele e, se quiser, uma foto dele.
 - [ ] **Facebook** `facebook.com/puntopizzadaCarlo` (de um guia para celíacos) e **Instagram** `@puntopizzaverona`: confirmar.
 - [ ] **Formas de pagamento** e **WhatsApp**: não estão no site. Perguntar se quer.
+- [ ] **Fotos** da Zucchina al tartufo e do Bosco cremoso, e os **ingredientes do Bosco cremoso** (hoje só a frase que ele mandou).
+- [ ] **Privacy**: dados que faltam e OK do texto (ver `tools/bozze/`).
+- [ ] **Search Console**: enviar o sitemap e pedir indexação (precisa do acesso de proprietário).
 
 ## Como editar
 
@@ -171,9 +200,9 @@ O conteúdo fica direto no HTML (é o que o Google lê).
 | Fotos do menu | `assets/img/menu/<nome>.webp` (600 × 600) e `<nome>-300.webp` (300 × 300), vindas do app |
 | Pizzas do carrossel da home | `index.html`, seção 3: cada `<li class="card">` |
 | A Margherita em destaque | `index.html`, seção 2 |
-| Horário | `CONFIG.hours` no topo do `assets/js/app.js` (calcula o "Aperto ora"), as tabelas `class="orari"`, o rodapé e o `openingHoursSpecification` no `<head>` da home e do contatti. Buscar `17:00` na pasta toda |
+| Horário | `CONFIG.hours`, `phoneFrom` e `closedDates` no topo do `assets/js/app.js` (calculam o aviso de aberto/fechado), as tabelas `class="orari"`, o rodapé e o `openingHoursSpecification` no `<head>` da home e do contatti. Buscar `18:30` na pasta toda e rodar `tools/quartieri.py` |
 | Telefone | Buscar e substituir: `045 862 2340` e `390458622340` |
-| Zonas de entrega | As listas `class="zones"` (`index.html` e `consegna/index.html`), a pergunta "In quali zone consegnate?" (texto e bloco `FAQPage` no `<head>` da consegna) e o `areaServed` no `<head>` da home |
+| Zonas de entrega | A lista `class="zones"` da home, a tabela `class="zone-table"` da consegna, as perguntas "In quali zone consegnate?" e "Quanto costa la consegna?" (texto e bloco `FAQPage` no `<head>` da consegna), o `areaServed` no `<head>` da home e do contatti, e os custos em `tools/quartieri.py` |
 | Link do app (pedido com −5 €) | Buscar `url.velocissimo.app/o/157`. Lojas: `apps.apple.com/it/app/punto-pizza` e `it.webapp.puntopizza` |
 | Avaliações | `index.html`, seção 7 (cada faixa repete a lista para correr sem fim: mude nas duas `<ul>`), e `senza-glutine/index.html` |
 | Texto e logo da AIC | `senza-glutine/index.html`, seção `id="aic"` (o texto é o do Carlos), o selo `class="aic-chip"` na home e o logo em `assets/img/aic.svg` |

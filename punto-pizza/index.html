@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Punto Pizza Verona · Pizza a domicilio, anche senza glutine</title>
-  <meta name="description" content="Pizza a domicilio e da asporto a Verona: impasto a 24 ore, la Margherita Come Si Deve con San Marzano DOP, laboratorio dedicato al senza glutine. Ordina dall’app: 5 € di sconto sul primo ordine.">
+  <title>Pizzeria da asporto e a domicilio a Verona | Punto Pizza</title>
+  <meta name="description" content="Pizza da asporto e a domicilio a Verona, anche senza glutine con laboratorio dedicato. Prenota dalle 17:00, pizze dalle 18:30. 5 € di sconto sul primo ordine.">
   <meta name="theme-color" content="#f0e6d5">
 
   <!-- Prévia do link (WhatsApp, Facebook). O deploy troca o og:image pelo endereço completo e coloca o canonical. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Punto Pizza Verona">
-  <meta property="og:title" content="Punto Pizza Verona · Pizza a domicilio, anche senza glutine">
-  <meta property="og:description" content="Pizza a domicilio e da asporto a Verona: impasto a 24 ore, la Margherita Come Si Deve con San Marzano DOP, laboratorio dedicato al senza glutine. Ordina dall’app: 5 € di sconto sul primo ordine.">
+  <meta property="og:title" content="Pizzeria da asporto e a domicilio a Verona | Punto Pizza">
+  <meta property="og:description" content="Pizza da asporto e a domicilio a Verona, anche senza glutine con laboratorio dedicato. Prenota dalle 17:00, pizze dalle 18:30. 5 € di sconto sul primo ordine.">
   <meta property="og:image" content="assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -34,28 +34,37 @@
   "@graph": [
     {
       "@type": "Restaurant",
-      "@id": "#pizzeria",
-      "name": "Punto Pizza Verona",
-      "description": "Pizzeria da asporto e consegna a domicilio a Verona, con impasto a 24 ore di lievitazione e laboratorio dedicato alle pizze senza glutine.",
-      "url": "./",
-      "logo": "assets/img/logo.svg",
-      "image": "assets/img/og-image.jpg",
-      "telephone": "+39 045 862 2340",
+      "@id": "https://puntopizzaverona.it/#pizzeria",
+      "name": "Punto Pizza",
+      "description": "Pizzeria da asporto e consegna a domicilio a Verona, con impasto a 24 ore di lievitazione e laboratorio dedicato alle pizze senza glutine. Prenota dalle 17:00, pizze dalle 18:30.",
+      "url": "https://puntopizzaverona.it/",
+      "logo": "https://puntopizzaverona.it/assets/img/logo.svg",
+      "image": [
+        "https://puntopizzaverona.it/assets/img/margherita-foto.webp",
+        "https://puntopizzaverona.it/assets/img/menu/svolta.webp",
+        "https://puntopizzaverona.it/assets/img/menu/vittoria.webp"
+      ],
+      "telephone": "+390458622340",
       "servesCuisine": [
         "Pizza",
-        "Pizza senza glutine"
+        "Italiana",
+        "Senza glutine"
       ],
       "priceRange": "€",
-      "acceptsReservations": false,
-      "hasMenu": "menu/",
+      "hasMenu": "https://puntopizzaverona.it/menu/",
       "vatID": "IT04292570233",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Via Albere, 117",
+        "streetAddress": "Via Albere 117",
         "postalCode": "37137",
         "addressLocality": "Verona",
         "addressRegion": "VR",
         "addressCountry": "IT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.4245176,
+        "longitude": 10.9575109
       },
       "areaServed": [
         {
@@ -68,19 +77,11 @@
         },
         {
           "@type": "Place",
-          "name": "Borgo Milano, VR"
-        },
-        {
-          "@type": "Place",
           "name": "San Massimo, VR"
         },
         {
           "@type": "Place",
-          "name": "Borgo Nuovo, VR"
-        },
-        {
-          "@type": "Place",
-          "name": "Borgo Roma, VR"
+          "name": "Stadio, VR"
         },
         {
           "@type": "Place",
@@ -88,7 +89,27 @@
         },
         {
           "@type": "Place",
-          "name": "Dossobuono, VR"
+          "name": "Borgo Milano, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Borgo Nuovo, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Saval, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "San Zeno, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "ZAI, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Borgo Roma, VR"
         },
         {
           "@type": "Place",
@@ -96,11 +117,27 @@
         },
         {
           "@type": "Place",
-          "name": "Borgo Venezia, VR"
+          "name": "Dossobuono, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Lugagnano, VR"
         },
         {
           "@type": "Place",
           "name": "Porto San Pancrazio, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Chievo, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Centro, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Borgo Trento, VR"
         }
       ],
       "openingHoursSpecification": [
@@ -111,11 +148,16 @@
             "Wednesday",
             "Thursday",
             "Friday",
-            "Saturday",
             "Sunday"
           ],
-          "opens": "17:00",
+          "opens": "18:30",
           "closes": "21:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "18:30",
+          "closes": "22:00"
         }
       ],
       "sameAs": [
@@ -173,8 +215,8 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-pill"><span class="status"></span><span class="sep" aria-hidden="true"></span><span class="addr">Via Albere 117 · Verona</span></p>
-          <p class="eyebrow hero-eyebrow">Pizza a domicilio a Verona</p>
-          <h1 class="display h-xl" id="hero-title">La pizza<br> <span class="serif">fatta come si deve<span class="punto" aria-hidden="true"></span></span></h1>
+          <h1 class="eyebrow hero-eyebrow" id="hero-title">Pizza da asporto e a domicilio a Verona</h1>
+          <p class="display h-xl hero-title">La pizza<br> <span class="serif">fatta come si deve<span class="punto" aria-hidden="true"></span></span></p>
           <p class="lead">24 ore di lievitazione, farine selezionate e ingredienti scelti con cura. Ogni pizza nasce dalla passione per le cose fatte bene, con un laboratorio dedicato alle preparazioni senza glutine.</p>
           <p class="lead">La sforniamo al momento dell’ordine e te la portiamo a casa, con tutto il gusto di una pizza preparata come merita.</p>
           <div class="hero-actions">
@@ -182,7 +224,7 @@
             <a class="btn btn-glass" href="menu/">Sfoglia il menu <svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
           </div>
           <ul class="trust">
-            <li><span class="stars" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span><strong>4,6 su Google</strong>più di 411 recensioni</span></li>
+            <li><span class="stars" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span><strong>4,6 su Google</strong>più di 420 recensioni</span></li>
             <li><svg aria-hidden="true" focusable="false"><use href="#i-scooter"/></svg><span><strong>Consegna in 30’</strong>circa, a Verona</span></li>
             <li><svg aria-hidden="true" focusable="false"><use href="#i-gf"/></svg><span><strong>Senza glutine</strong>laboratorio dedicato</span></li>
           </ul>
@@ -245,7 +287,7 @@
             <div class="card-body">
               <h3>Svolta</h3>
               <p>Pomodoro e mozzarella con pancetta croccante, funghi freschi, stracchino cremoso e pomodorini ciliegino.</p>
-              <div class="card-foot"><span class="price">11,00 €</span><a class="link-arrow" href="menu/#svolta">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Svolta</span></a></div>
+              <div class="card-foot"><span class="price">11,50 €</span><a class="link-arrow" href="menu/#svolta">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Svolta</span></a></div>
             </div>
           </li>
           <li class="card">
@@ -253,7 +295,7 @@
             <div class="card-body">
               <h3>Vittoria</h3>
               <p>Pomodoro, mozzarella, crudo di Parma, rucola fresca e grana a scaglie.</p>
-              <div class="card-foot"><span class="price">11,00 €</span><a class="link-arrow" href="menu/#vittoria">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Vittoria</span></a></div>
+              <div class="card-foot"><span class="price">11,50 €</span><a class="link-arrow" href="menu/#vittoria">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Vittoria</span></a></div>
             </div>
           </li>
           <li class="card">
@@ -277,7 +319,7 @@
             <div class="card-body">
               <h3>Capricciosa</h3>
               <p>La grande classica: pomodoro, mozzarella, funghi, carciofi, olive, prosciutto cotto e salamino piccante.</p>
-              <div class="card-foot"><span class="price">11,00 €</span><a class="link-arrow" href="menu/#capricciosa">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Capricciosa</span></a></div>
+              <div class="card-foot"><span class="price">11,50 €</span><a class="link-arrow" href="menu/#capricciosa">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Capricciosa</span></a></div>
             </div>
           </li>
           <li class="card">
@@ -285,7 +327,7 @@
             <div class="card-body">
               <h3>Tonno e Cipolla</h3>
               <p>Pomodoro, mozzarella, tonno selezionato e cipolla dolce.</p>
-              <div class="card-foot"><span class="price">9,00 €</span><a class="link-arrow" href="menu/#tonno-e-cipolla">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Tonno e Cipolla</span></a></div>
+              <div class="card-foot"><span class="price">9,50 €</span><a class="link-arrow" href="menu/#tonno-e-cipolla">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Tonno e Cipolla</span></a></div>
             </div>
           </li>
           <li class="card">
@@ -293,7 +335,7 @@
             <div class="card-body">
               <h3>Friarielli e Salsiccia</h3>
               <p>Friarielli saltati e salsiccia saporita su mozzarella filante.</p>
-              <div class="card-foot"><span class="price">9,50 €</span><a class="link-arrow" href="menu/#friarielli-e-salsiccia">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Friarielli e Salsiccia</span></a></div>
+              <div class="card-foot"><span class="price">10,00 €</span><a class="link-arrow" href="menu/#friarielli-e-salsiccia">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Friarielli e Salsiccia</span></a></div>
             </div>
           </li>
           <li class="card">
@@ -308,7 +350,7 @@
             <div class="card-photo"><img src="assets/img/menu/giulietta.webp" srcset="assets/img/menu/giulietta-300.webp 300w, assets/img/menu/giulietta.webp 600w" sizes="(max-width: 640px) 250px, 320px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
             <div class="card-body">
               <h3>Giulietta</h3>
-              <p>Il gusto deciso di salsiccia e pancetta incontra la cremosità del gorgonzola e la delicatezza delle patate al forno.</p>
+              <p>Pomodoro, mozzarella e il gusto deciso di salsiccia e pancetta, con la cremosità del gorgonzola e la delicatezza delle patate al forno.</p>
               <div class="card-foot"><span class="price">12,00 €</span><a class="link-arrow" href="menu/#giulietta">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Giulietta</span></a></div>
             </div>
           </li>
@@ -317,7 +359,7 @@
             <div class="card-body">
               <h3>Estiva</h3>
               <p>Fresca e leggera: mozzarella di bufala, pomodorini ciliegino, rucola e philadelphia su base di pomodoro.</p>
-              <div class="card-foot"><span class="price">11,00 €</span><a class="link-arrow" href="menu/#estiva">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Estiva</span></a></div>
+              <div class="card-foot"><span class="price">11,50 €</span><a class="link-arrow" href="menu/#estiva">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Estiva</span></a></div>
             </div>
           </li>
           <li class="card">
@@ -325,7 +367,7 @@
             <div class="card-body">
               <h3>Etna</h3>
               <p>Piccante e decisa: salamino piccante, cipolla e olio piccante su base di pomodoro e mozzarella.</p>
-              <div class="card-foot"><span class="price">9,50 €</span><a class="link-arrow" href="menu/#etna">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Etna</span></a></div>
+              <div class="card-foot"><span class="price">10,00 €</span><a class="link-arrow" href="menu/#etna">Dettagli<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="sr-only"> su Etna</span></a></div>
             </div>
           </li>
         </ul>
@@ -428,7 +470,7 @@
         <h2 class="display h-lg" id="h-rec" data-split>Lo dicono i nostri clienti<span class="punto" aria-hidden="true"></span></h2>
         <div class="rating-sum rv">
           <b data-count="4.6">4,6</b>
-          <div><span class="stars" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><small>più di <span data-count="411">411</span> recensioni su Google</small></div>
+          <div><span class="stars" aria-hidden="true"><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><small>più di <span data-count="420">420</span> recensioni su Google</small></div>
         </div>
       </div>
       <div class="marquee" aria-label="Recensioni dei clienti" role="region" tabindex="0">
@@ -484,7 +526,7 @@
           </li></ul></div>
       </div>
       <div class="wrap center" style="margin-top:34px">
-        <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Leggi tutte le recensioni su Google<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Leggi tutte le recensioni su Google<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
@@ -498,29 +540,31 @@
         <div class="info-grid">
           <div class="card-l rv">
             <h3><svg aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Orari</h3>
+            <p class="orari-note">Prenota dalle 17:00, gusta dalle 18:30.</p>
             <table class="orari">
-            <caption class="sr-only">Orari di apertura</caption>
-            <tr data-day="2"><th scope="row">Martedì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="3"><th scope="row">Mercoledì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="4"><th scope="row">Giovedì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="5"><th scope="row">Venerdì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="6"><th scope="row">Sabato</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="0"><th scope="row">Domenica</th><td>17:00 – 21:30</td></tr>
+            <caption class="sr-only">Orari di ritiro e consegna</caption>
+            <tr data-day="2"><th scope="row">Martedì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="3"><th scope="row">Mercoledì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="4"><th scope="row">Giovedì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="5"><th scope="row">Venerdì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="6"><th scope="row">Sabato</th><td>18:30 – 22:00</td></tr>
+            <tr data-day="0"><th scope="row">Domenica</th><td>18:30 – 21:30</td></tr>
             <tr class="closed" data-day="1"><th scope="row">Lunedì</th><td>Chiuso</td></tr>
           </table>
+            <p class="feste" data-until="2027-01-02">25 dicembre chiuso. Aperti il 24, 26 e 31 dicembre e il 1° gennaio</p>
           </div>
           <div class="card-l rv" style="--d:.08s">
             <h3><svg aria-hidden="true" focusable="false"><use href="#i-scooter"/></svg>Consegniamo da te?</h3>
-            <p>Consegniamo a domicilio in diverse zone di Verona, tra cui:</p>
-            <ul class="zones"><li>Santa Lucia</li><li>Golosine</li><li>Borgo Milano</li><li>San Massimo</li><li>Borgo Nuovo</li><li>Borgo Roma</li><li>Madonna di Dossobuono</li><li>Dossobuono</li><li>Caselle</li><li>Borgo Venezia</li><li>Porto San Pancrazio</li></ul>
-            <p>Per sapere se raggiungiamo il tuo indirizzo, inseriscilo nell’app Punto Pizza prima di ordinare.</p>
-            <a class="link-arrow" href="consegna/#zona">Zone e consegna<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <p>Consegniamo a Verona e dintorni, in queste zone:</p>
+            <ul class="zones"><li>Santa Lucia</li><li>Golosine</li><li>San Massimo</li><li>Stadio</li><li>Madonna di Dossobuono</li><li>Borgo Milano</li><li>Borgo Nuovo</li><li>Saval</li><li>San Zeno</li><li>ZAI</li><li>Borgo Roma</li><li>Caselle</li><li>Dossobuono</li><li>Lugagnano</li><li>Porto San Pancrazio</li><li>Chievo</li><li>Centro</li><li>Borgo Trento</li></ul>
+            <p>Alcune vie al confine tra due zone possono non essere servite: inserisci l’indirizzo nell’app per la conferma.</p>
+            <a class="link-arrow" href="consegna/#zona">Costi e ordine minimo per zona<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
           </div>
           <div class="card-l rv" style="--d:.16s">
             <h3><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Dove siamo</h3>
             <p><strong>Via Albere 117</strong><br>37137 Verona (VR)</p>
             <p>Solo asporto e consegna: passa a ritirare la tua pizza all’orario che hai scelto.</p>
-            <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Indicazioni stradali<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Indicazioni stradali<svg class="arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -561,18 +605,31 @@
           </ul>
         </div>
         <div>
+          <h2>Pizza a domicilio</h2>
+          <ul>
+            <li><a href="pizza-a-domicilio-santa-lucia-verona/">Santa Lucia</a></li>
+            <li><a href="pizza-a-domicilio-golosine-verona/">Golosine</a></li>
+            <li><a href="pizza-a-domicilio-borgo-milano-verona/">Borgo Milano</a></li>
+            <li><a href="pizza-a-domicilio-san-massimo-verona/">San Massimo</a></li>
+            <li><a href="pizza-a-domicilio-stadio-verona/">Stadio</a></li>
+            <li><a href="pizza-a-domicilio-borgo-roma-verona/">Borgo Roma</a></li>
+          </ul>
+        </div>
+        <div>
           <h2>Contatti</h2>
           <ul>
             <li>Via Albere 117<br>37137 Verona (VR)</li>
             <li><a href="tel:+390458622340">045 862 2340</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Indicazioni stradali</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Indicazioni stradali</a></li>
           </ul>
         </div>
         <div>
           <h2>Orari</h2>
           <ul>
-            <li>Da martedì a domenica<br>17:00 – 21:30</li>
+            <li>Prenota dalle 17:00, gusta dalle 18:30</li>
+            <li>Ritiro e consegna:<br>mar–ven e dom 18:30 – 21:30<br>sabato 18:30 – 22:00</li>
             <li>Lunedì chiuso</li>
+            <li class="feste" data-until="2027-01-02">25 dicembre chiuso. Aperti il 24, 26 e 31 dicembre e il 1° gennaio</li>
             <li><span class="status"></span></li>
           </ul>
         </div>

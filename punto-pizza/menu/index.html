@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Menu · Punto Pizza Verona</title>
-  <meta name="description" content="Il menu di Punto Pizza a Verona con le foto di ogni pizza: classiche, specialità come Fiocco, Luna e Ponny, pizze baby, fritti e bibite. Anche con impasto integrale, ai cereali con carbone vegetale o senza glutine.">
+  <title>Menu pizze da asporto a Verona e prezzi | Punto Pizza</title>
+  <meta name="description" content="Il menu di Punto Pizza a Verona: classiche, specialità, baby e combo, con prezzi aggiornati. Impasto classico, integrale, al carbone vegetale o senza glutine.">
   <meta name="theme-color" content="#f0e6d5">
 
   <!-- Prévia do link (WhatsApp, Facebook). O deploy troca o og:image pelo endereço completo e coloca o canonical. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Punto Pizza Verona">
-  <meta property="og:title" content="Menu · Punto Pizza Verona">
-  <meta property="og:description" content="Il menu di Punto Pizza a Verona con le foto di ogni pizza: classiche, specialità come Fiocco, Luna e Ponny, pizze baby, fritti e bibite. Anche con impasto integrale, ai cereali con carbone vegetale o senza glutine.">
+  <meta property="og:title" content="Menu pizze da asporto a Verona e prezzi | Punto Pizza">
+  <meta property="og:description" content="Il menu di Punto Pizza a Verona: classiche, specialità, baby e combo, con prezzi aggiornati. Impasto classico, integrale, al carbone vegetale o senza glutine.">
   <meta property="og:image" content="../assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -37,13 +37,29 @@
       "hasMenuSection": [
         {
           "@type": "MenuSection",
+          "name": "Menu Combo",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "La Serata Perfetta",
+              "description": "2 pizze a scelta, patatine e 2 lattine (Coca-Cola, Coca-Cola Zero o Fanta). Prezzo delle pizze + 5,49 €."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Tutto per Me",
+              "description": "1 pizza a scelta, patatine e 1 lattina (Coca-Cola, Coca-Cola Zero o Fanta). Prezzo della pizza + 3,99 €."
+            }
+          ]
+        },
+        {
+          "@type": "MenuSection",
           "name": "Pizze classiche",
           "hasMenuItem": [
             {
               "@type": "MenuItem",
               "name": "La Margherita Come Si Deve",
               "description": "Pomodoro San Marzano DOP dell’Agro Sarnese-Nocerino, fiordilatte artigianale di piccolo caseificio locale, basilico fresco e olio extravergine d’oliva a crudo. Gli ingredienti migliori, senza compromessi. La nostra interpretazione della Margherita. Come si deve.",
-              "image": "assets/img/menu/margherita-come-si-deve.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/margherita-come-si-deve.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "9.00",
@@ -54,7 +70,7 @@
               "@type": "MenuItem",
               "name": "Margherita",
               "description": "Pomodoro e mozzarella di qualità. La semplicità fatta bene.",
-              "image": "assets/img/menu/margherita.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/margherita.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "7.00",
@@ -65,7 +81,18 @@
               "@type": "MenuItem",
               "name": "Crea la tua pizza bianca",
               "description": "Base mozzarella. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.",
-              "image": "assets/img/menu/crea-bianca.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/crea-bianca.webp",
+              "offers": {
+                "@type": "Offer",
+                "price": "7.00",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Crea la tua pizza rossa",
+              "description": "Base pomodoro. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/crea-rossa.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "6.50",
@@ -74,20 +101,9 @@
             },
             {
               "@type": "MenuItem",
-              "name": "Crea la tua pizza rossa",
-              "description": "Base pomodoro. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.",
-              "image": "assets/img/menu/crea-rossa.webp",
-              "offers": {
-                "@type": "Offer",
-                "price": "6.00",
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "MenuItem",
               "name": "Porkis",
-              "description": "Super carnivora: prosciutto cotto, wurstel, salsiccia e salamino piccante su base di pomodoro e mozzarella. Per chi ama la pizza senza limiti.",
-              "image": "assets/img/menu/porkis.webp",
+              "description": "Super carnivora: prosciutto cotto, würstel, salsiccia e salamino piccante su base di pomodoro e mozzarella. Per chi ama la pizza senza limiti.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/porkis.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "10.00",
@@ -98,10 +114,10 @@
               "@type": "MenuItem",
               "name": "4 Formaggi",
               "description": "Mozzarella, gorgonzola, grana e ricotta. Cremosa e avvolgente, per veri amanti dei formaggi.",
-              "image": "assets/img/menu/4-formaggi.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/4-formaggi.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "11.00",
+                "price": "11.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -109,10 +125,10 @@
               "@type": "MenuItem",
               "name": "Friarielli e Salsiccia",
               "description": "Friarielli saltati e salsiccia saporita su mozzarella filante. Decisa e tradizionale.",
-              "image": "assets/img/menu/friarielli-e-salsiccia.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/friarielli-e-salsiccia.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "9.50",
+                "price": "10.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -120,10 +136,10 @@
               "@type": "MenuItem",
               "name": "Vittoria",
               "description": "Pomodoro, mozzarella, crudo di Parma, rucola fresca e grana a scaglie. Fresca, profumata e sempre elegante.",
-              "image": "assets/img/menu/vittoria.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/vittoria.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "11.00",
+                "price": "11.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -131,10 +147,10 @@
               "@type": "MenuItem",
               "name": "Svolta",
               "description": "Pomodoro e mozzarella con pancetta croccante, funghi freschi, stracchino cremoso e pomodorini ciliegino. Ricca ma equilibrata, la nostra pizza firma.",
-              "image": "assets/img/menu/svolta.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/svolta.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "11.00",
+                "price": "11.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -142,7 +158,7 @@
               "@type": "MenuItem",
               "name": "Prosciutto e Funghi",
               "description": "Intramontabile: prosciutto cotto e funghi su base di pomodoro e mozzarella. Un classico che piace a tutti.",
-              "image": "assets/img/menu/prosciutto-e-funghi.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/prosciutto-e-funghi.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "9.50",
@@ -153,21 +169,21 @@
               "@type": "MenuItem",
               "name": "Capricciosa",
               "description": "La grande classica: pomodoro, mozzarella, funghi, carciofi, olive, prosciutto cotto e salamino piccante. Ricca, equilibrata, intramontabile.",
-              "image": "assets/img/menu/capricciosa.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/capricciosa.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "11.00",
+                "price": "11.50",
                 "priceCurrency": "EUR"
               }
             },
             {
               "@type": "MenuItem",
               "name": "Texas",
-              "description": "Pomodoro, mozzarella, patatine fritte, wurstel e provola affumicata. Ricca, golosa e molto sostanziosa.",
-              "image": "assets/img/menu/texas.webp",
+              "description": "Pomodoro, mozzarella, patatine fritte, würstel e provola affumicata. Ricca, golosa e molto sostanziosa.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/texas.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "10.50",
+                "price": "11.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -175,21 +191,21 @@
               "@type": "MenuItem",
               "name": "Dolcissima",
               "description": "Avvolgente e cremosa: patate al forno, mascarpone e speck su base di pomodoro e mozzarella. Dolcezza e sapidità in perfetto equilibrio.",
-              "image": "assets/img/menu/dolcissima.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/dolcissima.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "11.00",
+                "price": "11.50",
                 "priceCurrency": "EUR"
               }
             },
             {
               "@type": "MenuItem",
               "name": "Contadina",
-              "description": "Rustica e sostanziosa: pancetta, wurstel e patate al forno su base di pomodoro e mozzarella. Per chi ama i sapori di casa.",
-              "image": "assets/img/menu/contadina.webp",
+              "description": "Rustica e sostanziosa: pancetta, würstel e patate al forno su base di pomodoro e mozzarella. Per chi ama i sapori di casa.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/contadina.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "9.50",
+                "price": "10.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -197,7 +213,7 @@
               "@type": "MenuItem",
               "name": "Saporita",
               "description": "Intensa e affumicata: misto bosco, provola affumicata e speck su base di pomodoro e mozzarella. Per chi ama i gusti forti.",
-              "image": "assets/img/menu/saporita.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/saporita.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "10.50",
@@ -208,51 +224,7 @@
               "@type": "MenuItem",
               "name": "Vegetariana",
               "description": "Pomodoro, mozzarella, verdure miste di stagione: patate al forno, radicchio rosso, zucchine e peperoni. Colorata, leggera e ricca di gusto.",
-              "image": "assets/img/menu/vegetariana.webp",
-              "offers": {
-                "@type": "Offer",
-                "price": "10.50",
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "MenuItem",
-              "name": "Delizia",
-              "description": "Vegetariana e profumata: radicchio rosso, misto bosco e mozzarella su base di pomodoro, completata da grana. Gusto intenso ma equilibrato.",
-              "image": "assets/img/menu/delizia.webp",
-              "offers": {
-                "@type": "Offer",
-                "price": "9.50",
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "MenuItem",
-              "name": "Tonno e Cipolla",
-              "description": "Pomodoro, mozzarella, tonno selezionato e cipolla dolce. Semplice, saporita, senza compromessi.",
-              "image": "assets/img/menu/tonno-e-cipolla.webp",
-              "offers": {
-                "@type": "Offer",
-                "price": "9.00",
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "MenuItem",
-              "name": "4 Stagioni",
-              "description": "Pomodoro e mozzarella con funghi freschi, carciofi, prosciutto cotto e salamino piccante, per un equilibrio perfetto di sapori.",
-              "image": "assets/img/menu/4-stagioni.webp",
-              "offers": {
-                "@type": "Offer",
-                "price": "10.50",
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "MenuItem",
-              "name": "Estiva",
-              "description": "Fresca e leggera: mozzarella di bufala, pomodorini ciliegino, rucola e philadelphia su base di pomodoro. Perfetta per chi vuole qualcosa di fresco.",
-              "image": "assets/img/menu/estiva.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/vegetariana.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "11.00",
@@ -261,12 +233,56 @@
             },
             {
               "@type": "MenuItem",
-              "name": "Parmigiana",
-              "description": "Classica e avvolgente: melanzane, grana e mozzarella su base di pomodoro. Un grande classico che non stanca mai.",
-              "image": "assets/img/menu/parmigiana.webp",
+              "name": "Delizia",
+              "description": "Vegetariana e profumata: radicchio rosso, misto bosco e mozzarella su base di pomodoro, completata da grana. Gusto intenso ma equilibrato.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/delizia.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "9.00",
+                "price": "10.00",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Tonno e Cipolla",
+              "description": "Pomodoro, mozzarella, tonno selezionato e cipolla dolce. Semplice, saporita, senza compromessi.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/tonno-e-cipolla.webp",
+              "offers": {
+                "@type": "Offer",
+                "price": "9.50",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "4 Stagioni",
+              "description": "Pomodoro e mozzarella con funghi freschi, carciofi, prosciutto cotto e salamino piccante, per un equilibrio perfetto di sapori.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/4-stagioni.webp",
+              "offers": {
+                "@type": "Offer",
+                "price": "11.00",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Estiva",
+              "description": "Fresca e leggera: mozzarella di bufala, pomodorini ciliegino, rucola e philadelphia su base di pomodoro. Perfetta per chi vuole qualcosa di fresco.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/estiva.webp",
+              "offers": {
+                "@type": "Offer",
+                "price": "11.50",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Parmigiana",
+              "description": "Classica e avvolgente: melanzane, grana e mozzarella su base di pomodoro. Un grande classico che non stanca mai.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/parmigiana.webp",
+              "offers": {
+                "@type": "Offer",
+                "price": "9.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -274,7 +290,7 @@
               "@type": "MenuItem",
               "name": "Armonia",
               "description": "Fresca e leggera: pomodoro, mozzarella, zucchine, brie e rucola. Un equilibrio delicato tra dolcezza e freschezza.",
-              "image": "assets/img/menu/armonia.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/armonia.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "9.50",
@@ -284,11 +300,11 @@
             {
               "@type": "MenuItem",
               "name": "Verona",
-              "description": "Pomodoro, mozzarella, radicchio rosso, briè morbido e grana. Equilibrata, delicatamente amarognola e cremosa.",
-              "image": "assets/img/menu/verona.webp",
+              "description": "Pomodoro, mozzarella, radicchio rosso, brie morbido e grana. Equilibrata, delicatamente amarognola e cremosa.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/verona.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "9.50",
+                "price": "10.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -296,10 +312,10 @@
               "@type": "MenuItem",
               "name": "Romana",
               "description": "Decisa e saporita: acciughe, capperi e origano su base di pomodoro e mozzarella. Per chi ama i sapori veri.",
-              "image": "assets/img/menu/romana.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/romana.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "8.50",
+                "price": "9.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -307,10 +323,10 @@
               "@type": "MenuItem",
               "name": "Rurale",
               "description": "Mozzarella, pancetta, salamino piccante e patate al forno. Un mix rustico e intenso, dove la sapidità della pancetta incontra il piccante del salamino e la morbidezza delle patate al forno.",
-              "image": "assets/img/menu/rurale.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/rurale.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "9.50",
+                "price": "10.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -318,10 +334,10 @@
               "@type": "MenuItem",
               "name": "Etna",
               "description": "Piccante e decisa: salamino piccante, cipolla e olio piccante su base di pomodoro e mozzarella. Per chi ama il fuoco.",
-              "image": "assets/img/menu/etna.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/etna.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "9.50",
+                "price": "10.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -329,7 +345,7 @@
               "@type": "MenuItem",
               "name": "Angelo",
               "description": "Pomodoro, mozzarella, prosciutto cotto, ricotta e grana a scaglie. Cremosa, delicata, semplicemente irresistibile.",
-              "image": "assets/img/menu/angelo.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/angelo.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "10.00",
@@ -339,11 +355,11 @@
             {
               "@type": "MenuItem",
               "name": "Bontà",
-              "description": "Golosa e comfort: patatine fritte croccanti, prosciutto cotto e mozzarella, con una spolverata di grana. Scelta facile, amata da grandi e piccoli.",
-              "image": "assets/img/menu/bonta.webp",
+              "description": "Golosa e comfort: pomodoro, patatine fritte croccanti, prosciutto cotto e mozzarella, con una spolverata di grana. Scelta facile, amata da grandi e piccoli.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/bonta.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "10.50",
+                "price": "11.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -351,10 +367,10 @@
               "@type": "MenuItem",
               "name": "Marinara",
               "description": "Pomodoro, olio extravergine all’aglio e origano. Leggera, profumata e 100% vegana.",
-              "image": "assets/img/menu/marinara.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/marinara.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "6.00",
+                "price": "6.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -362,10 +378,30 @@
               "@type": "MenuItem",
               "name": "Napoleone",
               "description": "Intensa e decisa: pancetta, tonno, salamino piccante e provola affumicata su base di pomodoro e mozzarella. Sapore forte, senza compromessi.",
-              "image": "assets/img/menu/napoleone.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/napoleone.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "10.50",
+                "price": "11.00",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Zucchina al tartufo",
+              "description": "Zucchine, stracchino cremoso e profumo di tartufo. Un incontro delicato e prezioso.",
+              "offers": {
+                "@type": "Offer",
+                "price": "11.50",
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Bosco cremoso",
+              "description": "I profumi del bosco incontrano una cremosità avvolgente.",
+              "offers": {
+                "@type": "Offer",
+                "price": "12.50",
                 "priceCurrency": "EUR"
               }
             }
@@ -379,7 +415,7 @@
               "@type": "MenuItem",
               "name": "Fiocco",
               "description": "Pomodoro, mozzarella, melanzane, prosciutto crudo e burrata. Morbida, saporita e raffinata.",
-              "image": "assets/img/menu/fiocco.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/fiocco.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "12.50",
@@ -389,19 +425,19 @@
             {
               "@type": "MenuItem",
               "name": "Golosa",
-              "description": "Esagerata e saporita: salamino piccante, salsiccia, peperoni, olive e provola affumicata. Per veri golosi.",
-              "image": "assets/img/menu/golosa.webp",
+              "description": "Esagerata e saporita: pomodoro, mozzarella, salamino piccante, salsiccia, peperoni, olive e provola affumicata. Per veri golosi.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/golosa.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "12.50",
+                "price": "13.00",
                 "priceCurrency": "EUR"
               }
             },
             {
               "@type": "MenuItem",
               "name": "Giulietta",
-              "description": "Il gusto deciso di salsiccia e pancetta incontra la cremosità del gorgonzola e la delicatezza delle patate al forno.",
-              "image": "assets/img/menu/giulietta.webp",
+              "description": "Pomodoro, mozzarella e il gusto deciso di salsiccia e pancetta, con la cremosità del gorgonzola e la delicatezza delle patate al forno.",
+              "image": "https://puntopizzaverona.it/assets/img/menu/giulietta.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "12.00",
@@ -412,7 +448,7 @@
               "@type": "MenuItem",
               "name": "Luna",
               "description": "Pomodoro, mozzarella, Philadelphia, burrata e pomodorini ciliegino. Semplice, cremosa, luminosa.",
-              "image": "assets/img/menu/luna.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/luna.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "12.00",
@@ -423,7 +459,7 @@
               "@type": "MenuItem",
               "name": "Casa",
               "description": "Pomodoro, mozzarella, porcini, salsiccia, gorgonzola e radicchio rosso si uniscono in una delle nostre pizze più ricche e saporite.",
-              "image": "assets/img/menu/casa.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/casa.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "12.00",
@@ -434,7 +470,7 @@
               "@type": "MenuItem",
               "name": "Ponny",
               "description": "Pomodoro, mozzarella, sfilacci di cavallo, radicchio rosso e grana a scaglie. Decisa, intensa, per veri intenditori.",
-              "image": "assets/img/menu/ponny.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/ponny.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "11.50",
@@ -445,7 +481,7 @@
               "@type": "MenuItem",
               "name": "Appetitosa",
               "description": "Pomodoro, mozzarella, speck, salame piccante, peperoni e gorgonzola per un gusto intenso e irresistibile.",
-              "image": "assets/img/menu/appetitosa.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/appetitosa.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "12.00",
@@ -456,7 +492,7 @@
               "@type": "MenuItem",
               "name": "Boscaiola",
               "description": "Pomodoro, mozzarella, misto bosco, speck, salame piccante e gorgonzola per un gusto ricco e deciso.",
-              "image": "assets/img/menu/boscaiola.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/boscaiola.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "12.00",
@@ -473,21 +509,21 @@
               "@type": "MenuItem",
               "name": "Margherita Baby",
               "description": "Pomodoro e mozzarella, la semplicità che conquista sempre. Una piccola Margherita, delicata e golosa, pensata per i nostri piccoli amanti della pizza.",
-              "image": "assets/img/menu/margherita-baby.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/margherita-baby.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "6.00",
+                "price": "6.50",
                 "priceCurrency": "EUR"
               }
             },
             {
               "@type": "MenuItem",
               "name": "Prosciutto cotto Baby",
-              "description": "Pomodoro, mozzarella e prosciutto, Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!",
-              "image": "assets/img/menu/prosciutto-cotto-baby.webp",
+              "description": "Pomodoro, mozzarella e prosciutto cotto. Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!",
+              "image": "https://puntopizzaverona.it/assets/img/menu/prosciutto-cotto-baby.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "7.00",
+                "price": "7.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -495,10 +531,10 @@
               "@type": "MenuItem",
               "name": "Würstel Baby",
               "description": "Pomodoro, mozzarella e würstel. Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!",
-              "image": "assets/img/menu/wurstel-baby.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/wurstel-baby.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "7.00",
+                "price": "7.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -506,10 +542,10 @@
               "@type": "MenuItem",
               "name": "Marinara Baby",
               "description": "Pomodoro, olio con aglio e origano",
-              "image": "assets/img/menu/marinara-baby.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/marinara-baby.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "5.00",
+                "price": "6.00",
                 "priceCurrency": "EUR"
               }
             }
@@ -523,10 +559,10 @@
               "@type": "MenuItem",
               "name": "Patatine fritte",
               "description": "Croccanti fuori, morbide dentro.",
-              "image": "assets/img/menu/porzione-di-patatine-fritte.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/porzione-di-patatine-fritte.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "4.00",
+                "price": "4.50",
                 "priceCurrency": "EUR"
               }
             }
@@ -540,7 +576,7 @@
               "@type": "MenuItem",
               "name": "Acqua frizzante 50 cl",
               "description": "Acqua frizzante 50 cl",
-              "image": "assets/img/menu/acqua-frizzante-50cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/acqua-frizzante-50cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "1.50",
@@ -551,7 +587,7 @@
               "@type": "MenuItem",
               "name": "Acqua naturale 50 cl",
               "description": "Acqua naturale 50 cl",
-              "image": "assets/img/menu/acqua-naturale-50cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/acqua-naturale-50cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "1.50",
@@ -562,10 +598,10 @@
               "@type": "MenuItem",
               "name": "Coca-Cola 1,5 L",
               "description": "Coca-Cola 1,5 L",
-              "image": "assets/img/menu/coca-cola-1-5-lt.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/coca-cola-1-5-lt.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "4.00",
+                "price": "4.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -573,7 +609,7 @@
               "@type": "MenuItem",
               "name": "Coca-Cola 33 cl",
               "description": "Coca-Cola 33 cl",
-              "image": "assets/img/menu/coca-cola-33cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/coca-cola-33cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "2.50",
@@ -584,10 +620,10 @@
               "@type": "MenuItem",
               "name": "Coca-Cola Zero 1,5 L",
               "description": "Coca-Cola Zero 1,5 L",
-              "image": "assets/img/menu/coca-cola-zero-1-5-lt.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/coca-cola-zero-1-5-lt.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "4.00",
+                "price": "4.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -595,7 +631,7 @@
               "@type": "MenuItem",
               "name": "Coca-Cola Zero 33 cl",
               "description": "Coca-Cola Zero 33 cl",
-              "image": "assets/img/menu/coca-cola-zero-33cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/coca-cola-zero-33cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "2.50",
@@ -606,10 +642,10 @@
               "@type": "MenuItem",
               "name": "Fanta 1,5 L",
               "description": "Fanta 1,5 L",
-              "image": "assets/img/menu/fanta-1-5-lt.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/fanta-1-5-lt.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "4.00",
+                "price": "4.50",
                 "priceCurrency": "EUR"
               }
             },
@@ -617,7 +653,7 @@
               "@type": "MenuItem",
               "name": "Fanta 33 cl",
               "description": "Fanta 33 cl",
-              "image": "assets/img/menu/fanta-33cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/fanta-33cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "2.50",
@@ -634,7 +670,7 @@
               "@type": "MenuItem",
               "name": "Ambar Triple Zero",
               "description": "Birra analcolica senza glutine, 0% alcol e 0 zuccheri.",
-              "image": "assets/img/menu/birra-analcolica-senza-glutine-ambar-triple-zero.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/birra-analcolica-senza-glutine-ambar-triple-zero.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "3.50",
@@ -645,7 +681,7 @@
               "@type": "MenuItem",
               "name": "Birra senza glutine 33 cl",
               "description": "Bottiglia 33 cl",
-              "image": "assets/img/menu/birra-senza-glutine-33cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/birra-senza-glutine-33cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "3.50",
@@ -656,7 +692,7 @@
               "@type": "MenuItem",
               "name": "Corona",
               "description": "Corona",
-              "image": "assets/img/menu/corona.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/corona.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "3.50",
@@ -667,7 +703,7 @@
               "@type": "MenuItem",
               "name": "Heineken 33 cl",
               "description": "Heineken 33 cl",
-              "image": "assets/img/menu/heineken-33cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/heineken-33cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "2.50",
@@ -678,10 +714,10 @@
               "@type": "MenuItem",
               "name": "Heineken 66 cl",
               "description": "Heineken 66 cl",
-              "image": "assets/img/menu/heineken-66cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/heineken-66cl.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "3.50",
+                "price": "4.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -689,10 +725,10 @@
               "@type": "MenuItem",
               "name": "Ichnusa Non Filtrata 50 cl",
               "description": "Ichnusa Non Filtrata 50 cl",
-              "image": "assets/img/menu/ichnusa-non-filtrata-50cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/ichnusa-non-filtrata-50cl.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "3.50",
+                "price": "4.00",
                 "priceCurrency": "EUR"
               }
             },
@@ -700,7 +736,7 @@
               "@type": "MenuItem",
               "name": "Moretti 33 cl",
               "description": "Moretti 33 cl",
-              "image": "assets/img/menu/moretti-33cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/moretti-33cl.webp",
               "offers": {
                 "@type": "Offer",
                 "price": "2.50",
@@ -711,10 +747,10 @@
               "@type": "MenuItem",
               "name": "Moretti 66 cl",
               "description": "Moretti 66 cl",
-              "image": "assets/img/menu/moretti-66cl.webp",
+              "image": "https://puntopizzaverona.it/assets/img/menu/moretti-66cl.webp",
               "offers": {
                 "@type": "Offer",
-                "price": "3.50",
+                "price": "4.00",
                 "priceCurrency": "EUR"
               }
             }
@@ -729,13 +765,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "../"
+          "item": "https://puntopizzaverona.it/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Menu",
-          "item": "./"
+          "item": "https://puntopizzaverona.it/menu/"
         }
       ]
     }
@@ -775,18 +811,18 @@
           <li><a href="../">Home</a></li>
           <li aria-current="page">Menu</li>
         </ol>
-        <p class="eyebrow">Menu</p>
-        <h1 class="display h-xl" data-split>Il menu<span class="punto" aria-hidden="true"></span></h1>
+        <h1 class="eyebrow">Il menu: pizze da asporto a Verona</h1>
+        <p class="display h-xl page-title">Il menu<span class="punto" aria-hidden="true"></span></p>
         <p class="lead rv">Pizze classiche, le nostre specialità, pizze baby, fritti e da bere. Scegli l’impasto quando ordini: classico, integrale, ai cereali con carbone vegetale o senza glutine.</p>
         <div class="actions rv" style="--d:.08s">
           <a class="btn btn-rosso" href="https://url.velocissimo.app/o/157" target="_blank" rel="noopener">Ordina dall’app <span class="promo-tag">−5&nbsp;€ sul primo ordine</span></a>
           <a class="btn btn-glass" href="tel:+390458622340"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>045 862 2340</a>
         </div>
         <div class="impasti rv" style="--d:.16s">
-          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-wheat"/></svg>01 · Classico</p><h2>24 ore di lievitazione</h2><p>Un impasto curato nei dettagli, con farine selezionate e 24 ore di lievitazione. Il risultato è una pizza fragrante, con un cornicione dorato e una consistenza piacevole a ogni morso.</p></div>
-          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>02 · Integrale</p><h2>Carattere rustico, gusto autentico</h2><p>Più rustico e ricco di sapore, con le note caratteristiche della farina integrale. La scelta ideale per chi ama sapori decisi e una pizza dal carattere genuino.</p></div>
-          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-carbone"/></svg>03 · Carbone vegetale e cereali</p><h2>Un impasto dal carattere unico</h2><p>Il fascino del colore nero incontra il gusto dei cereali in un impasto originale, pensato per chi ama provare qualcosa di diverso e rendere speciale la propria pizza.</p></div>
-          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-gf"/></svg>04 · Senza glutine</p><h2>Tutto il gusto, con attenzione in più</h2><p>Preparato nel nostro laboratorio dedicato, separato dal resto della cucina, con ingredienti e procedure dedicate. <a href="../senza-glutine/">Scopri come lavoriamo</a> per offrirti un’esperienza senza glutine curata in ogni dettaglio.</p></div>
+          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-wheat"/></svg>01 · Classico</p><h2>24 ore di lievitazione</h2><p>Un impasto curato nei dettagli, con farine selezionate e 24 ore di lievitazione. Il risultato è una pizza fragrante, con un cornicione dorato e una consistenza piacevole a ogni morso.</p><p class="supp">Doppia pasta + 1,50 €</p></div>
+          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>02 · Integrale</p><h2>Carattere rustico, gusto autentico</h2><p>Più rustico e ricco di sapore, con le note caratteristiche della farina integrale. La scelta ideale per chi ama sapori decisi e una pizza dal carattere genuino.</p><p class="supp">+ 1,80 € · con doppia pasta + 3,00 € per l’impasto</p></div>
+          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-carbone"/></svg>03 · Carbone vegetale e cereali</p><h2>Un impasto dal carattere unico</h2><p>Il fascino del colore nero incontra il gusto dei cereali in un impasto originale, pensato per chi ama provare qualcosa di diverso e rendere speciale la propria pizza.</p><p class="supp">+ 1,80 € · con doppia pasta + 3,00 € per l’impasto</p></div>
+          <div class="impasto"><p class="num"><svg aria-hidden="true" focusable="false"><use href="#i-gf"/></svg>04 · Senza glutine</p><h2>Tutto il gusto, con attenzione in più</h2><p>Preparato nel nostro laboratorio dedicato, separato dal resto della cucina, con ingredienti e procedure dedicate. <a href="../senza-glutine/">Scopri come lavoriamo</a> per offrirti un’esperienza senza glutine curata in ogni dettaglio.</p><p class="supp">+ 3,00 € · solo pizza normale (non doppia pasta), non disponibile per le baby</p></div>
         </div>
       </div>
     </section>
@@ -795,7 +831,8 @@
       <div class="wrap">
         <nav class="tabs" aria-label="Sezioni del menu">
           <span class="pill" aria-hidden="true"></span>
-          <a href="#classiche">Classiche<span>31</span></a>
+          <a href="#combo">Combo<span>2</span></a>
+          <a href="#classiche">Classiche<span>32</span></a>
           <a href="#specialita">Specialità<span>8</span></a>
           <a href="#baby">Baby<span>4</span></a>
           <a href="#fritti">Fritti<span>1</span></a>
@@ -808,7 +845,7 @@
     <div class="wrap" id="menu-list">
       <div class="filters">
         <div class="chips" role="group" aria-label="Filtra le pizze">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tutto <span class="n">60</span></button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tutto <span class="n">63</span></button>
           <button class="chip" type="button" data-filter="top" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Consigliate <span class="n">7</span></button>
           <button class="chip" type="button" data-filter="veg" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>Vegetariane <span class="n">14</span></button>
           <button class="chip" type="button" data-filter="hot" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-chili"/></svg>Piccanti <span class="n">9</span></button>
@@ -820,6 +857,18 @@
           <input id="menu-search" type="search" placeholder="Cerca: bufala, porcini, speck…" autocomplete="off">
         </div>
       </div>
+
+      <section class="menu-sec" id="combo" aria-labelledby="h-combo">
+        <header><h2 class="display" id="h-combo">Menu Combo</h2><p>Pizze a scelta, patatine e bibite</p></header>
+        <ul class="dishes">
+          <li class="dish" id="la-serata-perfetta" data-kind="combo" data-tags="">
+            <div class="bd"><div class="top"><h3>La Serata Perfetta</h3><span class="price">+ 5,49 €</span></div><p class="ing">2 pizze a scelta, patatine e 2 lattine (Coca-Cola, Coca-Cola Zero o Fanta).</p><p class="tag-line">Prezzo delle pizze + 5,49 €.</p></div>
+          </li>
+          <li class="dish" id="tutto-per-me" data-kind="combo" data-tags="">
+            <div class="bd"><div class="top"><h3>Tutto per Me</h3><span class="price">+ 3,99 €</span></div><p class="ing">1 pizza a scelta, patatine e 1 lattina (Coca-Cola, Coca-Cola Zero o Fanta).</p><p class="tag-line">Prezzo della pizza + 3,99 €.</p></div>
+          </li>
+        </ul>
+      </section>
 
       <section class="menu-sec" id="classiche" aria-labelledby="h-classiche">
         <header><h2 class="display" id="h-classiche">Pizze classiche</h2><p>Prezzi per la pizza normale</p></header>
@@ -834,31 +883,31 @@
           </li>
           <li class="dish" id="crea-bianca" data-kind="pizza" data-tags="top veg">
             <div class="ph"><div class="labels"><span class="label l-rosso">Più venduto</span><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/crea-bianca.webp" srcset="../assets/img/menu/crea-bianca-300.webp 300w, ../assets/img/menu/crea-bianca.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Crea la tua pizza bianca</h3><span class="price">6,50 €</span></div><p class="ing">Base mozzarella. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.</p></div>
+            <div class="bd"><div class="top"><h3>Crea la tua pizza bianca</h3><span class="price">7,00 €</span></div><p class="ing">Base mozzarella. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.</p></div>
           </li>
           <li class="dish" id="crea-rossa" data-kind="pizza" data-tags="top veg">
             <div class="ph"><div class="labels"><span class="label l-rosso">Più venduto</span><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/crea-rossa.webp" srcset="../assets/img/menu/crea-rossa-300.webp 300w, ../assets/img/menu/crea-rossa.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Crea la tua pizza rossa</h3><span class="price">6,00 €</span></div><p class="ing">Base pomodoro. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.</p></div>
+            <div class="bd"><div class="top"><h3>Crea la tua pizza rossa</h3><span class="price">6,50 €</span></div><p class="ing">Base pomodoro. Parti da qui e crea la tua pizza perfetta aggiungendo gli ingredienti che preferisci. Scegli tra salumi, formaggi e verdure e costruisci la combinazione che più ti piace.</p></div>
           </li>
           <li class="dish" id="porkis" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/porkis.webp" srcset="../assets/img/menu/porkis-300.webp 300w, ../assets/img/menu/porkis.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Porkis</h3><span class="price">10,00 €</span></div><p class="ing">Super carnivora: prosciutto cotto, wurstel, salsiccia e salamino piccante su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama la pizza senza limiti.</p></div>
+            <div class="bd"><div class="top"><h3>Porkis</h3><span class="price">10,00 €</span></div><p class="ing">Super carnivora: prosciutto cotto, würstel, salsiccia e salamino piccante su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama la pizza senza limiti.</p></div>
           </li>
           <li class="dish" id="4-formaggi" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/4-formaggi.webp" srcset="../assets/img/menu/4-formaggi-300.webp 300w, ../assets/img/menu/4-formaggi.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>4 Formaggi</h3><span class="price">11,00 €</span></div><p class="ing">Mozzarella, gorgonzola, grana e ricotta.</p><p class="tag-line">Cremosa e avvolgente, per veri amanti dei formaggi.</p></div>
+            <div class="bd"><div class="top"><h3>4 Formaggi</h3><span class="price">11,50 €</span></div><p class="ing">Mozzarella, gorgonzola, grana e ricotta.</p><p class="tag-line">Cremosa e avvolgente, per veri amanti dei formaggi.</p></div>
           </li>
           <li class="dish" id="friarielli-e-salsiccia" data-kind="pizza" data-tags="top">
             <div class="ph"><div class="labels"><span class="label ">Consigliata</span></div><img src="../assets/img/menu/friarielli-e-salsiccia.webp" srcset="../assets/img/menu/friarielli-e-salsiccia-300.webp 300w, ../assets/img/menu/friarielli-e-salsiccia.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Friarielli e Salsiccia</h3><span class="price">9,50 €</span></div><p class="ing">Friarielli saltati e salsiccia saporita su mozzarella filante.</p><p class="tag-line">Decisa e tradizionale.</p></div>
+            <div class="bd"><div class="top"><h3>Friarielli e Salsiccia</h3><span class="price">10,00 €</span></div><p class="ing">Friarielli saltati e salsiccia saporita su mozzarella filante.</p><p class="tag-line">Decisa e tradizionale.</p></div>
           </li>
           <li class="dish" id="vittoria" data-kind="pizza" data-tags="top">
             <div class="ph"><div class="labels"><span class="label l-oro">Eccellenza</span></div><img src="../assets/img/menu/vittoria.webp" srcset="../assets/img/menu/vittoria-300.webp 300w, ../assets/img/menu/vittoria.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Vittoria</h3><span class="price">11,00 €</span></div><p class="ing">Pomodoro, mozzarella, crudo di Parma, rucola fresca e grana a scaglie.</p><p class="tag-line">Fresca, profumata e sempre elegante.</p></div>
+            <div class="bd"><div class="top"><h3>Vittoria</h3><span class="price">11,50 €</span></div><p class="ing">Pomodoro, mozzarella, crudo di Parma, rucola fresca e grana a scaglie.</p><p class="tag-line">Fresca, profumata e sempre elegante.</p></div>
           </li>
           <li class="dish" id="svolta" data-kind="pizza" data-tags="top">
             <div class="ph"><div class="labels"><span class="label l-oro">Eccellenza</span></div><img src="../assets/img/menu/svolta.webp" srcset="../assets/img/menu/svolta-300.webp 300w, ../assets/img/menu/svolta.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Svolta</h3><span class="price">11,00 €</span></div><p class="ing">Pomodoro e mozzarella con pancetta croccante, funghi freschi, stracchino cremoso e pomodorini ciliegino.</p><p class="tag-line">Ricca ma equilibrata, la nostra pizza firma.</p></div>
+            <div class="bd"><div class="top"><h3>Svolta</h3><span class="price">11,50 €</span></div><p class="ing">Pomodoro e mozzarella con pancetta croccante, funghi freschi, stracchino cremoso e pomodorini ciliegino.</p><p class="tag-line">Ricca ma equilibrata, la nostra pizza firma.</p></div>
           </li>
           <li class="dish" id="prosciutto-e-funghi" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/prosciutto-e-funghi.webp" srcset="../assets/img/menu/prosciutto-e-funghi-300.webp 300w, ../assets/img/menu/prosciutto-e-funghi.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -866,19 +915,19 @@
           </li>
           <li class="dish" id="capricciosa" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label ">Tradizionale</span><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/capricciosa.webp" srcset="../assets/img/menu/capricciosa-300.webp 300w, ../assets/img/menu/capricciosa.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Capricciosa</h3><span class="price">11,00 €</span></div><p class="ing">La grande classica: pomodoro, mozzarella, funghi, carciofi, olive, prosciutto cotto e salamino piccante.</p><p class="tag-line">Ricca, equilibrata, intramontabile.</p></div>
+            <div class="bd"><div class="top"><h3>Capricciosa</h3><span class="price">11,50 €</span></div><p class="ing">La grande classica: pomodoro, mozzarella, funghi, carciofi, olive, prosciutto cotto e salamino piccante.</p><p class="tag-line">Ricca, equilibrata, intramontabile.</p></div>
           </li>
           <li class="dish" id="texas" data-kind="pizza" data-tags="">
             <div class="ph"><div class="labels"><span class="label ">Golosa</span></div><img src="../assets/img/menu/texas.webp" srcset="../assets/img/menu/texas-300.webp 300w, ../assets/img/menu/texas.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Texas</h3><span class="price">10,50 €</span></div><p class="ing">Pomodoro, mozzarella, patatine fritte, wurstel e provola affumicata. Ricca, golosa e molto sostanziosa.</p></div>
+            <div class="bd"><div class="top"><h3>Texas</h3><span class="price">11,00 €</span></div><p class="ing">Pomodoro, mozzarella, patatine fritte, würstel e provola affumicata. Ricca, golosa e molto sostanziosa.</p></div>
           </li>
           <li class="dish" id="dolcissima" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/dolcissima.webp" srcset="../assets/img/menu/dolcissima-300.webp 300w, ../assets/img/menu/dolcissima.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Dolcissima</h3><span class="price">11,00 €</span></div><p class="ing">Avvolgente e cremosa: patate al forno, mascarpone e speck su base di pomodoro e mozzarella.</p><p class="tag-line">Dolcezza e sapidità in perfetto equilibrio.</p></div>
+            <div class="bd"><div class="top"><h3>Dolcissima</h3><span class="price">11,50 €</span></div><p class="ing">Avvolgente e cremosa: patate al forno, mascarpone e speck su base di pomodoro e mozzarella.</p><p class="tag-line">Dolcezza e sapidità in perfetto equilibrio.</p></div>
           </li>
           <li class="dish" id="contadina" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/contadina.webp" srcset="../assets/img/menu/contadina-300.webp 300w, ../assets/img/menu/contadina.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Contadina</h3><span class="price">9,50 €</span></div><p class="ing">Rustica e sostanziosa: pancetta, wurstel e patate al forno su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama i sapori di casa.</p></div>
+            <div class="bd"><div class="top"><h3>Contadina</h3><span class="price">10,00 €</span></div><p class="ing">Rustica e sostanziosa: pancetta, würstel e patate al forno su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama i sapori di casa.</p></div>
           </li>
           <li class="dish" id="saporita" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/saporita.webp" srcset="../assets/img/menu/saporita-300.webp 300w, ../assets/img/menu/saporita.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -886,27 +935,27 @@
           </li>
           <li class="dish" id="vegetariana" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/vegetariana.webp" srcset="../assets/img/menu/vegetariana-300.webp 300w, ../assets/img/menu/vegetariana.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Vegetariana</h3><span class="price">10,50 €</span></div><p class="ing">Pomodoro, mozzarella, verdure miste di stagione: patate al forno, radicchio rosso, zucchine e peperoni.</p><p class="tag-line">Colorata, leggera e ricca di gusto.</p></div>
+            <div class="bd"><div class="top"><h3>Vegetariana</h3><span class="price">11,00 €</span></div><p class="ing">Pomodoro, mozzarella, verdure miste di stagione: patate al forno, radicchio rosso, zucchine e peperoni.</p><p class="tag-line">Colorata, leggera e ricca di gusto.</p></div>
           </li>
           <li class="dish" id="delizia" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/delizia.webp" srcset="../assets/img/menu/delizia-300.webp 300w, ../assets/img/menu/delizia.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Delizia</h3><span class="price">9,50 €</span></div><p class="ing">Vegetariana e profumata: radicchio rosso, misto bosco e mozzarella su base di pomodoro, completata da grana.</p><p class="tag-line">Gusto intenso ma equilibrato.</p></div>
+            <div class="bd"><div class="top"><h3>Delizia</h3><span class="price">10,00 €</span></div><p class="ing">Vegetariana e profumata: radicchio rosso, misto bosco e mozzarella su base di pomodoro, completata da grana.</p><p class="tag-line">Gusto intenso ma equilibrato.</p></div>
           </li>
           <li class="dish" id="tonno-e-cipolla" data-kind="pizza" data-tags="top">
             <div class="ph"><div class="labels"><span class="label l-rosso">Più venduto</span><span class="label ">Consigliata</span></div><img src="../assets/img/menu/tonno-e-cipolla.webp" srcset="../assets/img/menu/tonno-e-cipolla-300.webp 300w, ../assets/img/menu/tonno-e-cipolla.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Tonno e Cipolla</h3><span class="price">9,00 €</span></div><p class="ing">Pomodoro, mozzarella, tonno selezionato e cipolla dolce.</p><p class="tag-line">Semplice, saporita, senza compromessi.</p></div>
+            <div class="bd"><div class="top"><h3>Tonno e Cipolla</h3><span class="price">9,50 €</span></div><p class="ing">Pomodoro, mozzarella, tonno selezionato e cipolla dolce.</p><p class="tag-line">Semplice, saporita, senza compromessi.</p></div>
           </li>
           <li class="dish" id="4-stagioni" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/4-stagioni.webp" srcset="../assets/img/menu/4-stagioni-300.webp 300w, ../assets/img/menu/4-stagioni.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>4 Stagioni</h3><span class="price">10,50 €</span></div><p class="ing">Pomodoro e mozzarella con funghi freschi, carciofi, prosciutto cotto e salamino piccante, per un equilibrio perfetto di sapori.</p></div>
+            <div class="bd"><div class="top"><h3>4 Stagioni</h3><span class="price">11,00 €</span></div><p class="ing">Pomodoro e mozzarella con funghi freschi, carciofi, prosciutto cotto e salamino piccante, per un equilibrio perfetto di sapori.</p></div>
           </li>
           <li class="dish" id="estiva" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/estiva.webp" srcset="../assets/img/menu/estiva-300.webp 300w, ../assets/img/menu/estiva.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Estiva</h3><span class="price">11,00 €</span></div><p class="ing">Fresca e leggera: mozzarella di bufala, pomodorini ciliegino, rucola e philadelphia su base di pomodoro.</p><p class="tag-line">Perfetta per chi vuole qualcosa di fresco.</p></div>
+            <div class="bd"><div class="top"><h3>Estiva</h3><span class="price">11,50 €</span></div><p class="ing">Fresca e leggera: mozzarella di bufala, pomodorini ciliegino, rucola e philadelphia su base di pomodoro.</p><p class="tag-line">Perfetta per chi vuole qualcosa di fresco.</p></div>
           </li>
           <li class="dish" id="parmigiana" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label ">Tradizionale</span><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/parmigiana.webp" srcset="../assets/img/menu/parmigiana-300.webp 300w, ../assets/img/menu/parmigiana.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Parmigiana</h3><span class="price">9,00 €</span></div><p class="ing">Classica e avvolgente: melanzane, grana e mozzarella su base di pomodoro.</p><p class="tag-line">Un grande classico che non stanca mai.</p></div>
+            <div class="bd"><div class="top"><h3>Parmigiana</h3><span class="price">9,50 €</span></div><p class="ing">Classica e avvolgente: melanzane, grana e mozzarella su base di pomodoro.</p><p class="tag-line">Un grande classico che non stanca mai.</p></div>
           </li>
           <li class="dish" id="armonia" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/armonia.webp" srcset="../assets/img/menu/armonia-300.webp 300w, ../assets/img/menu/armonia.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -914,19 +963,19 @@
           </li>
           <li class="dish" id="verona" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/verona.webp" srcset="../assets/img/menu/verona-300.webp 300w, ../assets/img/menu/verona.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Verona</h3><span class="price">9,50 €</span></div><p class="ing">Pomodoro, mozzarella, radicchio rosso, briè morbido e grana.</p><p class="tag-line">Equilibrata, delicatamente amarognola e cremosa.</p></div>
+            <div class="bd"><div class="top"><h3>Verona</h3><span class="price">10,00 €</span></div><p class="ing">Pomodoro, mozzarella, radicchio rosso, brie morbido e grana.</p><p class="tag-line">Equilibrata, delicatamente amarognola e cremosa.</p></div>
           </li>
           <li class="dish" id="romana" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/romana.webp" srcset="../assets/img/menu/romana-300.webp 300w, ../assets/img/menu/romana.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Romana</h3><span class="price">8,50 €</span></div><p class="ing">Decisa e saporita: acciughe, capperi e origano su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama i sapori veri.</p></div>
+            <div class="bd"><div class="top"><h3>Romana</h3><span class="price">9,00 €</span></div><p class="ing">Decisa e saporita: acciughe, capperi e origano su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama i sapori veri.</p></div>
           </li>
           <li class="dish" id="rurale" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/rurale.webp" srcset="../assets/img/menu/rurale-300.webp 300w, ../assets/img/menu/rurale.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Rurale</h3><span class="price">9,50 €</span></div><p class="ing">Mozzarella, pancetta, salamino piccante e patate al forno.</p><p class="tag-line">Un mix rustico e intenso, dove la sapidità della pancetta incontra il piccante del salamino e la morbidezza delle patate al forno.</p></div>
+            <div class="bd"><div class="top"><h3>Rurale</h3><span class="price">10,00 €</span></div><p class="ing">Mozzarella, pancetta, salamino piccante e patate al forno.</p><p class="tag-line">Un mix rustico e intenso, dove la sapidità della pancetta incontra il piccante del salamino e la morbidezza delle patate al forno.</p></div>
           </li>
           <li class="dish" id="etna" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/etna.webp" srcset="../assets/img/menu/etna-300.webp 300w, ../assets/img/menu/etna.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Etna</h3><span class="price">9,50 €</span></div><p class="ing">Piccante e decisa: salamino piccante, cipolla e olio piccante su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama il fuoco.</p></div>
+            <div class="bd"><div class="top"><h3>Etna</h3><span class="price">10,00 €</span></div><p class="ing">Piccante e decisa: salamino piccante, cipolla e olio piccante su base di pomodoro e mozzarella.</p><p class="tag-line">Per chi ama il fuoco.</p></div>
           </li>
           <li class="dish" id="angelo" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/angelo.webp" srcset="../assets/img/menu/angelo-300.webp 300w, ../assets/img/menu/angelo.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -934,15 +983,21 @@
           </li>
           <li class="dish" id="bonta" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/bonta.webp" srcset="../assets/img/menu/bonta-300.webp 300w, ../assets/img/menu/bonta.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Bontà</h3><span class="price">10,50 €</span></div><p class="ing">Golosa e comfort: patatine fritte croccanti, prosciutto cotto e mozzarella, con una spolverata di grana.</p><p class="tag-line">Scelta facile, amata da grandi e piccoli.</p></div>
+            <div class="bd"><div class="top"><h3>Bontà</h3><span class="price">11,00 €</span></div><p class="ing">Golosa e comfort: pomodoro, patatine fritte croccanti, prosciutto cotto e mozzarella, con una spolverata di grana.</p><p class="tag-line">Scelta facile, amata da grandi e piccoli.</p></div>
           </li>
           <li class="dish" id="marinara" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Vegana</span></div><img src="../assets/img/menu/marinara.webp" srcset="../assets/img/menu/marinara-300.webp 300w, ../assets/img/menu/marinara.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Marinara</h3><span class="price">6,00 €</span></div><p class="ing">Pomodoro, olio extravergine all’aglio e origano.</p><p class="tag-line">Leggera, profumata e 100% vegana.</p></div>
+            <div class="bd"><div class="top"><h3>Marinara</h3><span class="price">6,50 €</span></div><p class="ing">Pomodoro, olio extravergine all’aglio e origano.</p><p class="tag-line">Leggera, profumata e 100% vegana.</p></div>
           </li>
           <li class="dish" id="napoleone" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/napoleone.webp" srcset="../assets/img/menu/napoleone-300.webp 300w, ../assets/img/menu/napoleone.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Napoleone</h3><span class="price">10,50 €</span></div><p class="ing">Intensa e decisa: pancetta, tonno, salamino piccante e provola affumicata su base di pomodoro e mozzarella.</p><p class="tag-line">Sapore forte, senza compromessi.</p></div>
+            <div class="bd"><div class="top"><h3>Napoleone</h3><span class="price">11,00 €</span></div><p class="ing">Intensa e decisa: pancetta, tonno, salamino piccante e provola affumicata su base di pomodoro e mozzarella.</p><p class="tag-line">Sapore forte, senza compromessi.</p></div>
+          </li>
+          <li class="dish" id="zucchina-al-tartufo" data-kind="pizza" data-tags="">
+            <div class="bd"><div class="top"><h3>Zucchina al tartufo</h3><span class="price">11,50 €</span></div><p class="ing">Zucchine, stracchino cremoso e profumo di tartufo.</p><p class="tag-line">Un incontro delicato e prezioso.</p></div>
+          </li>
+          <li class="dish" id="bosco-cremoso" data-kind="pizza" data-tags="">
+            <div class="bd"><div class="top"><h3>Bosco cremoso</h3><span class="price">12,50 €</span></div><p class="ing">I profumi del bosco incontrano una cremosità avvolgente.</p></div>
           </li>
         </ul>
       </section>
@@ -955,11 +1010,11 @@
           </li>
           <li class="dish" id="golosa" data-kind="pizza" data-tags="hot">
             <div class="ph"><div class="labels"><span class="label l-rosso">Piccante</span></div><img src="../assets/img/menu/golosa.webp" srcset="../assets/img/menu/golosa-300.webp 300w, ../assets/img/menu/golosa.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Golosa</h3><span class="price">12,50 €</span></div><p class="ing">Esagerata e saporita: salamino piccante, salsiccia, peperoni, olive e provola affumicata.</p><p class="tag-line">Per veri golosi.</p></div>
+            <div class="bd"><div class="top"><h3>Golosa</h3><span class="price">13,00 €</span></div><p class="ing">Esagerata e saporita: pomodoro, mozzarella, salamino piccante, salsiccia, peperoni, olive e provola affumicata.</p><p class="tag-line">Per veri golosi.</p></div>
           </li>
           <li class="dish" id="giulietta" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/giulietta.webp" srcset="../assets/img/menu/giulietta-300.webp 300w, ../assets/img/menu/giulietta.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Giulietta</h3><span class="price">12,00 €</span></div><p class="ing">Il gusto deciso di salsiccia e pancetta incontra la cremosità del gorgonzola e la delicatezza delle patate al forno.</p></div>
+            <div class="bd"><div class="top"><h3>Giulietta</h3><span class="price">12,00 €</span></div><p class="ing">Pomodoro, mozzarella e il gusto deciso di salsiccia e pancetta, con la cremosità del gorgonzola e la delicatezza delle patate al forno.</p></div>
           </li>
           <li class="dish" id="luna" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/luna.webp" srcset="../assets/img/menu/luna-300.webp 300w, ../assets/img/menu/luna.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -988,19 +1043,19 @@
         <ul class="dishes">
           <li class="dish" id="margherita-baby" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/margherita-baby.webp" srcset="../assets/img/menu/margherita-baby-300.webp 300w, ../assets/img/menu/margherita-baby.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Margherita Baby</h3><span class="price">6,00 €</span></div><p class="ing">Pomodoro e mozzarella, la semplicità che conquista sempre. Una piccola Margherita, delicata e golosa, pensata per i nostri piccoli amanti della pizza.</p></div>
+            <div class="bd"><div class="top"><h3>Margherita Baby</h3><span class="price">6,50 €</span></div><p class="ing">Pomodoro e mozzarella, la semplicità che conquista sempre. Una piccola Margherita, delicata e golosa, pensata per i nostri piccoli amanti della pizza.</p></div>
           </li>
           <li class="dish" id="prosciutto-cotto-baby" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/prosciutto-cotto-baby.webp" srcset="../assets/img/menu/prosciutto-cotto-baby-300.webp 300w, ../assets/img/menu/prosciutto-cotto-baby.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Prosciutto cotto Baby</h3><span class="price">7,00 €</span></div><p class="ing">Pomodoro, mozzarella e prosciutto, Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!</p></div>
+            <div class="bd"><div class="top"><h3>Prosciutto cotto Baby</h3><span class="price">7,50 €</span></div><p class="ing">Pomodoro, mozzarella e prosciutto cotto. Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!</p></div>
           </li>
           <li class="dish" id="wurstel-baby" data-kind="pizza" data-tags="">
             <div class="ph"><img src="../assets/img/menu/wurstel-baby.webp" srcset="../assets/img/menu/wurstel-baby-300.webp 300w, ../assets/img/menu/wurstel-baby.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Würstel Baby</h3><span class="price">7,00 €</span></div><p class="ing">Pomodoro, mozzarella e würstel. Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!</p></div>
+            <div class="bd"><div class="top"><h3>Würstel Baby</h3><span class="price">7,50 €</span></div><p class="ing">Pomodoro, mozzarella e würstel. Semplice, golosa e irresistibile: la pizza perfetta per i più piccoli… e non solo!</p></div>
           </li>
           <li class="dish" id="marinara-baby" data-kind="pizza" data-tags="veg">
             <div class="ph"><div class="labels"><span class="label l-verde">Vegana</span><span class="label l-verde">Veg</span></div><img src="../assets/img/menu/marinara-baby.webp" srcset="../assets/img/menu/marinara-baby-300.webp 300w, ../assets/img/menu/marinara-baby.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Marinara Baby</h3><span class="price">5,00 €</span></div><p class="ing">Pomodoro, olio con aglio e origano</p></div>
+            <div class="bd"><div class="top"><h3>Marinara Baby</h3><span class="price">6,00 €</span></div><p class="ing">Pomodoro, olio con aglio e origano</p></div>
           </li>
         </ul>
       </section>
@@ -1009,7 +1064,7 @@
         <ul class="dishes">
           <li class="dish" id="porzione-di-patatine-fritte" data-kind="side" data-tags="">
             <div class="ph"><img src="../assets/img/menu/porzione-di-patatine-fritte.webp" srcset="../assets/img/menu/porzione-di-patatine-fritte-300.webp 300w, ../assets/img/menu/porzione-di-patatine-fritte.webp 600w" sizes="(max-width: 640px) 104px, 300px" alt="" width="600" height="600" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Patatine fritte</h3><span class="price">4,00 €</span></div><p class="ing">Croccanti fuori, morbide dentro.</p></div>
+            <div class="bd"><div class="top"><h3>Patatine fritte</h3><span class="price">4,50 €</span></div><p class="ing">Croccanti fuori, morbide dentro.</p></div>
           </li>
         </ul>
       </section>
@@ -1026,7 +1081,7 @@
           </li>
           <li class="dish drink" id="coca-cola-1-5-lt" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/coca-cola-1-5-lt.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Coca-Cola 1,5 L</h3><span class="price">4,00 €</span></div></div>
+            <div class="bd"><div class="top"><h3>Coca-Cola 1,5 L</h3><span class="price">4,50 €</span></div></div>
           </li>
           <li class="dish drink" id="coca-cola-33cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/coca-cola-33cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
@@ -1034,7 +1089,7 @@
           </li>
           <li class="dish drink" id="coca-cola-zero-1-5-lt" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/coca-cola-zero-1-5-lt.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Coca-Cola Zero 1,5 L</h3><span class="price">4,00 €</span></div></div>
+            <div class="bd"><div class="top"><h3>Coca-Cola Zero 1,5 L</h3><span class="price">4,50 €</span></div></div>
           </li>
           <li class="dish drink" id="coca-cola-zero-33cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/coca-cola-zero-33cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
@@ -1042,7 +1097,7 @@
           </li>
           <li class="dish drink" id="fanta-1-5-lt" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/fanta-1-5-lt.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Fanta 1,5 L</h3><span class="price">4,00 €</span></div></div>
+            <div class="bd"><div class="top"><h3>Fanta 1,5 L</h3><span class="price">4,50 €</span></div></div>
           </li>
           <li class="dish drink" id="fanta-33cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/fanta-33cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
@@ -1071,11 +1126,11 @@
           </li>
           <li class="dish drink" id="heineken-66cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/heineken-66cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Heineken 66 cl</h3><span class="price">3,50 €</span></div></div>
+            <div class="bd"><div class="top"><h3>Heineken 66 cl</h3><span class="price">4,00 €</span></div></div>
           </li>
           <li class="dish drink" id="ichnusa-non-filtrata-50cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/ichnusa-non-filtrata-50cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Ichnusa Non Filtrata 50 cl</h3><span class="price">3,50 €</span></div></div>
+            <div class="bd"><div class="top"><h3>Ichnusa Non Filtrata 50 cl</h3><span class="price">4,00 €</span></div></div>
           </li>
           <li class="dish drink" id="moretti-33cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/moretti-33cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
@@ -1083,7 +1138,7 @@
           </li>
           <li class="dish drink" id="moretti-66cl" data-kind="drink" data-tags="">
             <div class="ph"><img src="../assets/img/menu/moretti-66cl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="bd"><div class="top"><h3>Moretti 66 cl</h3><span class="price">3,50 €</span></div></div>
+            <div class="bd"><div class="top"><h3>Moretti 66 cl</h3><span class="price">4,00 €</span></div></div>
           </li>
         </ul>
       </section>
@@ -1092,6 +1147,7 @@
 
       <div class="menu-note">
         <p><strong>Allergeni.</strong> Le informazioni sugli allergeni di ogni prodotto sono nell’app e disponibili su richiesta: chiedici quando ordini o chiamaci allo <a href="tel:+390458622340">045 862 2340</a>. Se hai la celiachia o un’allergia grave, chiamaci prima di ordinare.</p>
+        <p>Gli impasti classico, integrale e ai cereali con carbone vegetale contengono glutine. Se sei celiaco scegli sempre l’impasto senza glutine.</p>
         <p>Prezzi in euro, come nell’app. Per ordinare: <a href="https://url.velocissimo.app/o/157" target="_blank" rel="noopener">app Punto Pizza</a> (5&nbsp;€ di sconto sul primo ordine) o telefono.</p>
       </div>
     </div>
@@ -1120,18 +1176,31 @@
           </ul>
         </div>
         <div>
+          <h2>Pizza a domicilio</h2>
+          <ul>
+            <li><a href="../pizza-a-domicilio-santa-lucia-verona/">Santa Lucia</a></li>
+            <li><a href="../pizza-a-domicilio-golosine-verona/">Golosine</a></li>
+            <li><a href="../pizza-a-domicilio-borgo-milano-verona/">Borgo Milano</a></li>
+            <li><a href="../pizza-a-domicilio-san-massimo-verona/">San Massimo</a></li>
+            <li><a href="../pizza-a-domicilio-stadio-verona/">Stadio</a></li>
+            <li><a href="../pizza-a-domicilio-borgo-roma-verona/">Borgo Roma</a></li>
+          </ul>
+        </div>
+        <div>
           <h2>Contatti</h2>
           <ul>
             <li>Via Albere 117<br>37137 Verona (VR)</li>
             <li><a href="tel:+390458622340">045 862 2340</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Indicazioni stradali</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Indicazioni stradali</a></li>
           </ul>
         </div>
         <div>
           <h2>Orari</h2>
           <ul>
-            <li>Da martedì a domenica<br>17:00 – 21:30</li>
+            <li>Prenota dalle 17:00, gusta dalle 18:30</li>
+            <li>Ritiro e consegna:<br>mar–ven e dom 18:30 – 21:30<br>sabato 18:30 – 22:00</li>
             <li>Lunedì chiuso</li>
+            <li class="feste" data-until="2027-01-02">25 dicembre chiuso. Aperti il 24, 26 e 31 dicembre e il 1° gennaio</li>
             <li><span class="status"></span></li>
           </ul>
         </div>

@@ -1,0 +1,4 @@
+# Segredos nunca vão para o Git
+.env
+.env.*
+.dev.vars

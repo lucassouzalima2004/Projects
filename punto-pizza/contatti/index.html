@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Chi siamo e contatti · Punto Pizza Verona</title>
-  <meta name="description" content="Punto Pizza è la pizzeria da asporto e consegna di Carlos in Via Albere 117, Verona. Telefono 045 862 2340, aperti da martedì a domenica dalle 17:00 alle 21:30.">
+  <title>Punto Pizza Verona: orari, telefono, Via Albere 117</title>
+  <meta name="description" content="Punto Pizza, pizzeria da asporto in Via Albere 117 a Verona. Telefono 045 862 2340: prenota dalle 17:00, ritiro e consegna dalle 18:30. Lunedì chiuso.">
   <meta name="theme-color" content="#f0e6d5">
 
   <!-- Prévia do link (WhatsApp, Facebook). O deploy troca o og:image pelo endereço completo e coloca o canonical. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Punto Pizza Verona">
-  <meta property="og:title" content="Chi siamo e contatti · Punto Pizza Verona">
-  <meta property="og:description" content="Punto Pizza è la pizzeria da asporto e consegna di Carlos in Via Albere 117, Verona. Telefono 045 862 2340, aperti da martedì a domenica dalle 17:00 alle 21:30.">
+  <meta property="og:title" content="Punto Pizza Verona: orari, telefono, Via Albere 117">
+  <meta property="og:description" content="Punto Pizza, pizzeria da asporto in Via Albere 117 a Verona. Telefono 045 862 2340: prenota dalle 17:00, ritiro e consegna dalle 18:30. Lunedì chiuso.">
   <meta property="og:image" content="../assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,28 +33,37 @@
   "@graph": [
     {
       "@type": "Restaurant",
-      "@id": "#pizzeria",
-      "name": "Punto Pizza Verona",
-      "description": "Pizzeria da asporto e consegna a domicilio a Verona, con impasto a 24 ore di lievitazione e laboratorio dedicato alle pizze senza glutine.",
-      "url": "../",
-      "logo": "../assets/img/logo.svg",
-      "image": "../assets/img/og-image.jpg",
-      "telephone": "+39 045 862 2340",
+      "@id": "https://puntopizzaverona.it/#pizzeria",
+      "name": "Punto Pizza",
+      "description": "Pizzeria da asporto e consegna a domicilio a Verona, con impasto a 24 ore di lievitazione e laboratorio dedicato alle pizze senza glutine. Prenota dalle 17:00, pizze dalle 18:30.",
+      "url": "https://puntopizzaverona.it/",
+      "logo": "https://puntopizzaverona.it/assets/img/logo.svg",
+      "image": [
+        "https://puntopizzaverona.it/assets/img/margherita-foto.webp",
+        "https://puntopizzaverona.it/assets/img/menu/svolta.webp",
+        "https://puntopizzaverona.it/assets/img/menu/vittoria.webp"
+      ],
+      "telephone": "+390458622340",
       "servesCuisine": [
         "Pizza",
-        "Pizza senza glutine"
+        "Italiana",
+        "Senza glutine"
       ],
       "priceRange": "€",
-      "acceptsReservations": false,
-      "hasMenu": "../menu/",
+      "hasMenu": "https://puntopizzaverona.it/menu/",
       "vatID": "IT04292570233",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Via Albere, 117",
+        "streetAddress": "Via Albere 117",
         "postalCode": "37137",
         "addressLocality": "Verona",
         "addressRegion": "VR",
         "addressCountry": "IT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.4245176,
+        "longitude": 10.9575109
       },
       "areaServed": [
         {
@@ -67,19 +76,11 @@
         },
         {
           "@type": "Place",
-          "name": "Borgo Milano, VR"
-        },
-        {
-          "@type": "Place",
           "name": "San Massimo, VR"
         },
         {
           "@type": "Place",
-          "name": "Borgo Nuovo, VR"
-        },
-        {
-          "@type": "Place",
-          "name": "Borgo Roma, VR"
+          "name": "Stadio, VR"
         },
         {
           "@type": "Place",
@@ -87,7 +88,27 @@
         },
         {
           "@type": "Place",
-          "name": "Dossobuono, VR"
+          "name": "Borgo Milano, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Borgo Nuovo, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Saval, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "San Zeno, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "ZAI, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Borgo Roma, VR"
         },
         {
           "@type": "Place",
@@ -95,11 +116,27 @@
         },
         {
           "@type": "Place",
-          "name": "Borgo Venezia, VR"
+          "name": "Dossobuono, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Lugagnano, VR"
         },
         {
           "@type": "Place",
           "name": "Porto San Pancrazio, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Chievo, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Centro, VR"
+        },
+        {
+          "@type": "Place",
+          "name": "Borgo Trento, VR"
         }
       ],
       "openingHoursSpecification": [
@@ -110,11 +147,16 @@
             "Wednesday",
             "Thursday",
             "Friday",
-            "Saturday",
             "Sunday"
           ],
-          "opens": "17:00",
+          "opens": "18:30",
           "closes": "21:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "18:30",
+          "closes": "22:00"
         }
       ],
       "sameAs": [
@@ -146,13 +188,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "../"
+          "item": "https://puntopizzaverona.it/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Chi siamo e contatti",
-          "item": "./"
+          "item": "https://puntopizzaverona.it/contatti/"
         }
       ]
     }
@@ -192,8 +234,8 @@
           <li><a href="../">Home</a></li>
           <li aria-current="page">Chi siamo e contatti</li>
         </ol>
-        <p class="eyebrow">Chi siamo</p>
-        <h1 class="display h-xl" data-split>Punto Pizza, <span class="serif">da Carlos<span class="punto" aria-hidden="true"></span></span></h1>
+        <h1 class="eyebrow">Punto Pizza, pizzeria da asporto in Via Albere a Verona</h1>
+        <p class="display h-xl page-title">Punto Pizza, <span class="serif">da Carlos<span class="punto" aria-hidden="true"></span></span></p>
         <p class="lead rv">Una pizzeria da asporto e consegna in Via Albere, a Verona. Poche cose, fatte bene: un impasto che lievita 24 ore, ingredienti scelti e un’attenzione particolare per chi non può mangiare glutine.</p>
       </div>
     </section>
@@ -224,23 +266,25 @@
         <div class="contact-grid">
           <div>
             <ul class="contact-list">
-              <li class="rv"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Indirizzo</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Via Albere 117, 37137 Verona</a></li>
+              <li class="rv"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Indirizzo</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Via Albere 117, 37137 Verona</a></li>
               <li class="rv" style="--d:.05s"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Telefono</span><a href="tel:+390458622340">045 862 2340</a></li>
               <li class="rv" style="--d:.1s"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span>Instagram</span><a href="https://www.instagram.com/puntopizzaverona/" target="_blank" rel="noopener">@puntopizzaverona</a></li>
-              <li class="rv" style="--d:.15s"><svg aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg><span>Facebook</span><a href="https://www.facebook.com/puntopizzadaCarlo" target="_blank" rel="noopener">Punto Pizza da Carlo</a></li>
+              <li class="rv" style="--d:.15s"><svg aria-hidden="true" focusable="false"><use href="#i-facebook"/></svg><span>Facebook</span><a href="https://www.facebook.com/puntopizzadaCarlo" target="_blank" rel="noopener">Punto Pizza su Facebook</a></li>
             </ul>
             <div class="card-l rv" style="margin-top:12px">
               <h3><svg aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Orari</h3>
+              <p class="orari-note">Prenota dalle 17:00, gusta dalle 18:30.</p>
               <table class="orari">
-            <caption class="sr-only">Orari di apertura</caption>
-            <tr data-day="2"><th scope="row">Martedì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="3"><th scope="row">Mercoledì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="4"><th scope="row">Giovedì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="5"><th scope="row">Venerdì</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="6"><th scope="row">Sabato</th><td>17:00 – 21:30</td></tr>
-            <tr data-day="0"><th scope="row">Domenica</th><td>17:00 – 21:30</td></tr>
+            <caption class="sr-only">Orari di ritiro e consegna</caption>
+            <tr data-day="2"><th scope="row">Martedì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="3"><th scope="row">Mercoledì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="4"><th scope="row">Giovedì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="5"><th scope="row">Venerdì</th><td>18:30 – 21:30</td></tr>
+            <tr data-day="6"><th scope="row">Sabato</th><td>18:30 – 22:00</td></tr>
+            <tr data-day="0"><th scope="row">Domenica</th><td>18:30 – 21:30</td></tr>
             <tr class="closed" data-day="1"><th scope="row">Lunedì</th><td>Chiuso</td></tr>
           </table>
+              <p class="feste" data-until="2027-01-02">25 dicembre chiuso. Aperti il 24, 26 e 31 dicembre e il 1° gennaio</p>
             </div>
           </div>
           <div class="map rv">
@@ -248,7 +292,7 @@
               <svg class="pin" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>
               <b>Via Albere 117, Verona</b>
               <button class="btn btn-rosso btn-sm" type="button" id="load-map" data-src="https://www.google.com/maps?q=Punto+Pizza,+Via+Albere+117,+37137+Verona&amp;output=embed">Mostra la mappa</button>
-              <p>La mappa è di Google: caricandola, Google può usare i suoi cookie.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Oppure apri Google Maps</a></p>
+              <p>La mappa è di Google: caricandola, Google può usare i suoi cookie.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Oppure apri Google Maps</a></p>
             </div>
           </div>
         </div>
@@ -278,18 +322,31 @@
           </ul>
         </div>
         <div>
+          <h2>Pizza a domicilio</h2>
+          <ul>
+            <li><a href="../pizza-a-domicilio-santa-lucia-verona/">Santa Lucia</a></li>
+            <li><a href="../pizza-a-domicilio-golosine-verona/">Golosine</a></li>
+            <li><a href="../pizza-a-domicilio-borgo-milano-verona/">Borgo Milano</a></li>
+            <li><a href="../pizza-a-domicilio-san-massimo-verona/">San Massimo</a></li>
+            <li><a href="../pizza-a-domicilio-stadio-verona/">Stadio</a></li>
+            <li><a href="../pizza-a-domicilio-borgo-roma-verona/">Borgo Roma</a></li>
+          </ul>
+        </div>
+        <div>
           <h2>Contatti</h2>
           <ul>
             <li>Via Albere 117<br>37137 Verona (VR)</li>
             <li><a href="tel:+390458622340">045 862 2340</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJIcJz-M_hgUcRvQn7RCmpd60" target="_blank" rel="noopener">Indicazioni stradali</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Punto%20Pizza%2C%20Via%20Albere%20117%2C%20Verona&amp;query_place_id=ChIJe0cR-M_hgUcRgxW8mnqbGdE" target="_blank" rel="noopener">Indicazioni stradali</a></li>
           </ul>
         </div>
         <div>
           <h2>Orari</h2>
           <ul>
-            <li>Da martedì a domenica<br>17:00 – 21:30</li>
+            <li>Prenota dalle 17:00, gusta dalle 18:30</li>
+            <li>Ritiro e consegna:<br>mar–ven e dom 18:30 – 21:30<br>sabato 18:30 – 22:00</li>
             <li>Lunedì chiuso</li>
+            <li class="feste" data-until="2027-01-02">25 dicembre chiuso. Aperti il 24, 26 e 31 dicembre e il 1° gennaio</li>
             <li><span class="status"></span></li>
           </ul>
         </div>

@@ -2,16 +2,20 @@
    Os dados que mudam de vez em quando estão aqui no topo. */
 
 const CONFIG = {
-  // Horário de abertura (hora de Verona). 0 = domingo, 1 = segunda... Dia sem horário = fechado.
+  // Ritiro e consegna (hora de Verona). 0 = domingo, 1 = segunda... Dia sem horário = fechado.
   hours: {
-    0: ['17:00', '21:30'],
+    0: ['18:30', '21:30'],
     1: null,
-    2: ['17:00', '21:30'],
-    3: ['17:00', '21:30'],
-    4: ['17:00', '21:30'],
-    5: ['17:00', '21:30'],
-    6: ['17:00', '21:30']
+    2: ['18:30', '21:30'],
+    3: ['18:30', '21:30'],
+    4: ['18:30', '21:30'],
+    5: ['18:30', '21:30'],
+    6: ['18:30', '22:00']
   },
+  // O telefone atende (prenotazioni) a partir desta hora, nos dias abertos
+  phoneFrom: '17:00',
+  // Dias fechados fora da regra (AAAA-MM-DD)
+  closedDates: ['2026-12-25'],
   phone: '045 862 2340'
 };
 
@@ -23,38 +27,61 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matc
 
 /* ---------- Aperto / chiuso (sempre na hora de Verona) ---------- */
 
-function romeNow() {
+function romeNow(addDays = 0) {
   const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  }).formatToParts(new Date());
+    timeZone: 'Europe/Rome', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).formatToParts(new Date(Date.now() + addDays * 864e5));
   const get = t => parts.find(p => p.type === t).value;
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  return { day, min: +get('hour') * 60 + +get('minute') };
+  return { day, min: +get('hour') * 60 + +get('minute'), date: `${get('year')}-${get('month')}-${get('day')}` };
 }
 const toMin = hm => { const [h, m] = hm.split(':'); return +h * 60 + +m; };
+const hoursOn = n => CONFIG.closedDates.includes(n.date) ? null : CONFIG.hours[n.day];
 
 function openStatus() {
-  const { day, min } = romeNow();
-  const today = CONFIG.hours[day];
-  if (today && min >= toMin(today[0]) && min < toMin(today[1])) {
-    return { open: true, text: `Aperto ora · fino alle ${today[1]}`, day };
-  }
-  if (today && min < toMin(today[0])) return { open: false, text: `Chiuso · apre oggi alle ${today[0]}`, day };
+  const now = romeNow();
+  const { min } = now;
+  const today = hoursOn(now);
+  const day = CONFIG.closedDates.includes(now.date) ? -1 : now.day; // dia fechado fora da regra: nenhuma linha "oggi"
+  if (today && min < toMin(CONFIG.phoneFrom)) return { open: false, text: `Prenota dalle ${CONFIG.phoneFrom} · pizze dalle ${today[0]}`, day };
+  if (today && min < toMin(today[0])) return { open: true, text: `Prenotazioni aperte · pizze dalle ${today[0]}`, day };
+  if (today && min < toMin(today[1])) return { open: true, text: `Aperto ora · fino alle ${today[1]}`, day };
   for (let i = 1; i <= 7; i++) {
-    const d = (day + i) % 7;
-    const h = CONFIG.hours[d];
-    if (h) return { open: false, text: `Chiuso · apre ${i === 1 ? 'domani' : DAYS[d]} alle ${h[0]}`, day };
+    const next = romeNow(i);
+    const h = hoursOn(next);
+    if (h) return { open: false, text: `Chiuso · riapre ${i === 1 ? 'domani' : DAYS[next.day]} alle ${h[0]}`, day };
   }
   return { open: false, text: 'Chiuso', day };
 }
 
 function paintStatus() {
   const s = openStatus();
+  const [a, b] = s.text.split(' · ');
   $$('.status').forEach(el => {
-    el.textContent = s.text;
+    // "Prenota dalle 17:00 · pizze dalle 18:30": no cabeçalho cada parte vai numa linha
+    el.textContent = '';
+    const st = document.createElement('span');
+    st.className = 'st';
+    st.append(a);
+    if (b) {
+      const sep = document.createElement('span'), two = document.createElement('span');
+      sep.className = 'st-sep'; sep.textContent = ' · ';
+      two.className = 'st-b'; two.textContent = b;
+      st.append(sep, two);
+    }
+    el.append(st);
     el.classList.toggle('is-open', s.open);
   });
-  $$('.orari tr[data-day]').forEach(tr => tr.classList.toggle('today', +tr.dataset.day === s.day));
+  $$('.orari tr[data-day]').forEach(tr => {
+    const today = +tr.dataset.day === s.day;
+    const th = $('th', tr);
+    tr.classList.toggle('today', today);
+    th.dataset.label = th.dataset.label || th.textContent;
+    th.innerHTML = th.dataset.label + (today ? ' <span class="oggi">oggi</span>' : '');
+  });
+  // Avisos com prazo (ex.: festas): somem sozinhos a partir da data em data-until
+  const date = romeNow().date;
+  $$('[data-until]').forEach(el => { if (date >= el.dataset.until) el.remove(); });
 }
 
 /* ---------- Rolagem (nativa) ---------- */
@@ -149,13 +176,10 @@ function splitWords(el) {
 
 function initReveal() {
   if (!reduceMotion) $$('[data-split]').forEach(splitWords);
+  // O texto do topo já aparece no primeiro quadro (o Google mede isso); só o enfeite entra depois
   const hero = $('.hero');
-  const heroTitle = hero && $('h1', hero);
-  if (hero) {
-    if (heroTitle && !reduceMotion) splitWords(heroTitle);
-    requestAnimationFrame(() => requestAnimationFrame(() => { hero.classList.add('in'); heroTitle && heroTitle.classList.add('in'); }));
-  }
-  const els = $$('.rv, .rv-img, .rv-pop, .split:not(.hero h1)');
+  if (hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+  const els = $$('.rv, .rv-img, .rv-pop, .split');
   if (!('IntersectionObserver' in window) || reduceMotion) { els.forEach(el => el.classList.add('in')); return; }
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -198,7 +222,7 @@ function initLoops() {
   $$('.hero-stage, .ticker, .marquee').forEach(el => io.observe(el));
 }
 
-/* ---------- Números que contam (4,6 · 411) ---------- */
+/* ---------- Números que contam (4,6 · 420) ---------- */
 
 function initCounters() {
   const els = $$('[data-count]');
@@ -307,6 +331,17 @@ function initMenu() {
 
   const tabs = $$('.tabs a');
   const pill = $('.tabs .pill');
+
+  // Contadores das abas e dos filtros: sempre o que está na página
+  tabs.forEach(a => {
+    const sec = document.getElementById(a.getAttribute('href').slice(1));
+    const n = $('span', a);
+    if (sec && n) n.textContent = $$('.dish', sec).length;
+  });
+  $$('.chip[data-filter]').forEach(c => {
+    const n = $('.n', c);
+    if (n) n.textContent = c.dataset.filter === 'all' ? dishes.length : dishes.filter(d => (d.dataset.tags || '').split(' ').includes(c.dataset.filter)).length;
+  });
   const movePill = a => {
     if (!pill || !a) return;
     pill.style.width = a.offsetWidth + 'px';
