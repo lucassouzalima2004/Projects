@@ -118,7 +118,7 @@ Em 23/12 ele respondeu com o OK e as correções (feitas em 29/12):
   ou formulário, a privacy muda **antes**.
 - **P.IVA** sem "e C.F." no rodapé e no contatti.
 - **Zucchina al tartufo** e **Bosco cremoso** com foto; ingredientes do Bosco cremoso.
-- **Versão mais leve**: a Bricolage foi dividida em dois arquivos (títulos e texto, 65 KB em vez de 119) e a pizza do topo vai em AVIF no tamanho certo da tela.
+- **Versão mais leve**: a Bricolage foi dividida em dois arquivos (títulos e texto, 53 KB em vez de 119) e a pizza do topo vai em AVIF no tamanho certo da tela.
   O desenho é o mesmo. Cópia de antes: tag `sito-prima-29-12-2026` no Git.
 
 ## O que tem no site
@@ -177,7 +177,9 @@ filtros, busca, "Scegli per me", abas, as zonas de entrega, nenhum link para o J
   e o dourado dos cartazes dele (#EDB94A).
 - Fontes: **Bricolage Grotesque** (títulos condensados e textos) e **Instrument Serif** itálico nos destaques, dentro de `assets/fonts/`.
   A Bricolage vai em dois arquivos, feitos do original `tools/src/bricolage.woff2` com o fonttools: `bricolage-titoli` (`varLib.instancer opsz=12:96 wdth=80 wght=750`,
-  usada até 90% de `font-stretch`) e `bricolage-testo` (`opsz=16 wdth=100 wght=400:800`). Trocou um deles? Use nome novo: o navegador guarda por um ano.
+  usada até 90% de `font-stretch`) e `bricolage-testo` (`opsz=16 wdth=100 wght=400:800`). Os arquivos em uso terminam em `-2`: só têm os caracteres do italiano,
+  português, espanhol e alemão (se um dia faltar uma letra, ela sai em Arial: refaça o arquivo). Os sem `-2` ficam só para quem ainda tiver a página antiga aberta.
+  Trocou uma fonte? Use nome novo: o navegador guarda por um ano.
 
 ## Antes de mostrar ao Carlos: o que confirmar
 
@@ -199,7 +201,7 @@ filtros, busca, "Scegli per me", abas, as zonas de entrega, nenhum link para o J
 - [ ] **Formas de pagamento** e **WhatsApp**: não estão no site. Perguntar se quer.
 - [x] **Fotos** da Zucchina al tartufo e do Bosco cremoso, e **ingredientes do Bosco cremoso** (Carlos, 23/12).
 - [x] **Privacy**: dados e OK do texto (Carlos, 23/12).
-- [ ] **Search Console**: enviar o sitemap e pedir indexação (precisa do acesso de proprietário).
+- [x] **Search Console**: domínio verificado por TXT na conta lucassouzalima10 e sitemap enviado (29/12). Não apagar o TXT do DNS.
 
 ## Como editar
 

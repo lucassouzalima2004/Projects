@@ -2,18 +2,18 @@
    Cores e fontes ficam aqui no topo. O vermelho é o do logo; o "punto" (a bolinha vermelha do i)
    fecha os títulos e marca o item ativo do menu. */
 
-/* A Bricolage vai em dois arquivos leves (65 KB em vez de 119): um só para os títulos estreitos e outro para o texto.
+/* A Bricolage vai em dois arquivos leves (53 KB em vez de 119): um só para os títulos estreitos e outro para o texto.
    O original completo está em tools/src/bricolage.woff2. O navegador escolhe pelo font-stretch: até 90% é título. */
 @font-face {
   font-family: 'Bricolage Grotesque';
-  src: url('../fonts/bricolage-titoli.woff2') format('woff2');
+  src: url('../fonts/bricolage-titoli-2.woff2') format('woff2');
   font-weight: 700 800;
   font-stretch: 75% 90%;
   font-display: swap;
 }
 @font-face {
   font-family: 'Bricolage Grotesque';
-  src: url('../fonts/bricolage-testo.woff2') format('woff2');
+  src: url('../fonts/bricolage-testo-2.woff2') format('woff2');
   font-weight: 400 800;
   font-stretch: 100%;
   font-display: swap;
@@ -46,7 +46,7 @@
 }
 @font-face {
   font-family: 'Instrument Serif';
-  src: url('../fonts/instrument-serif-italic.woff2') format('woff2');
+  src: url('../fonts/instrument-serif-italic-2.woff2') format('woff2');
   font-style: italic;
   font-weight: 400;
   font-display: swap;
