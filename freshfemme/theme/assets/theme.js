@@ -113,38 +113,68 @@
     });
   }
 
-  /* progresso de rolagem: escreve --progress (0..1) enquanto o elemento atravessa a tela */
-  const progressEls = new Set();
+  /* progresso de rolagem (0..1) da seção "story": a posição fica em cache e cada quadro só escreve
+     transform/opacity direto nos elementos, sem variável CSS nem medida de layout durante a rolagem */
+  let progressEls = [];
   let progressTicking = false;
+  function measureProgress() {
+    progressEls = progressEls.filter((item) => item.el.isConnected);
+    progressEls.forEach((item) => {
+      const r = item.el.getBoundingClientRect();
+      item.top = r.top + window.scrollY;
+      item.height = r.height;
+    });
+    updateProgress();
+  }
   function updateProgress() {
     progressTicking = false;
     const vh = window.innerHeight;
-    progressEls.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const mode = el.dataset.progress;
-      let p;
-      if (mode === 'sticky') {
-        // 0 quando o topo encosta no topo da tela, 1 quando o fim encosta no fim
-        p = -r.top / Math.max(1, r.height - vh);
-      } else {
-        p = (vh - r.top) / (vh + r.height);
-      }
-      p = Math.min(1, Math.max(0, p));
-      el.style.setProperty('--progress', p.toFixed(4));
-      el.dispatchEvent(new CustomEvent('progress', { detail: p }));
+    const y = window.scrollY;
+    progressEls.forEach((item) => {
+      const p = Math.min(1, Math.max(0, (vh - (item.top - y)) / (vh + item.height)));
+      const level = Math.min(1, Math.max(0, (p - 0.18) / 0.5));
+      if (level === item.level) return;
+      item.level = level;
+      if (item.tube) item.tube.style.transform = `translateY(${(-93 * (1 - level)).toFixed(2)}%)`;
+      if (item.image) item.image.style.transform = `scale(${(1.12 - level * 0.08).toFixed(4)})`;
+      if (item.mist) item.mist.style.opacity = level.toFixed(3);
+      item.hot.forEach((n) => { n.style.opacity = (1 - level).toFixed(3); });
+      item.cold.forEach((n) => { n.style.opacity = level.toFixed(3); });
     });
   }
   function initProgress(root = document) {
-    $$('[data-progress]', root).forEach((el) => progressEls.add(el));
-    if (progressEls.size) updateProgress();
+    $$('[data-progress]', root).forEach((el) => {
+      if (progressEls.some((item) => item.el === el)) return;
+      progressEls.push({
+        el,
+        tube: $('.story__thermo-tube i', el),
+        image: $('.story__photo img, .story__photo svg', el),
+        mist: $('.story__mist', el),
+        hot: $$('[data-story-hot]', el),
+        cold: $$('[data-story-cold]', el),
+      });
+    });
+    if (progressEls.length) measureProgress();
   }
   window.addEventListener('scroll', () => {
-    if (!progressTicking) {
+    if (!progressTicking && progressEls.length) {
       progressTicking = true;
       requestAnimationFrame(updateProgress);
     }
   }, { passive: true });
-  window.addEventListener('resize', updateProgress, { passive: true });
+  window.addEventListener('resize', measureProgress, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(measureProgress).observe(document.body);
+
+  /* animações em laço param quando saem da tela */
+  let loopObserver;
+  function initLoops(root = document) {
+    if (!('IntersectionObserver' in window)) return;
+    loopObserver = loopObserver || new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting));
+    }, { rootMargin: '80px' });
+    $$('.promo__blob, .promo__sticker, .newsletter__orb, .marquee__track, .ship-band__truck, .video-frame__play-ring, .story__mist', root)
+      .forEach((el) => loopObserver.observe(el));
+  }
 
   /* contadores numéricos */
   function initCounters(root = document) {
@@ -1084,6 +1114,7 @@
   function initAll(root = document) {
     initReveal(root);
     initProgress(root);
+    initLoops(root);
     initCounters(root);
     initTilt(root);
     initTabs(root);

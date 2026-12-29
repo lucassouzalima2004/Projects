@@ -1,8 +1,9 @@
 # FreshFemme Thermal — tema Shopify
 
 Tema novo para a loja [freshfemme.com.br](https://freshfemme.com.br), feito do zero para a Shopify (Online Store 2.0).
-A capa mostra o corpo de uma mulher como um holograma translúcido, todo vermelho por dentro e por fora (o
-fogacho); o spray chega ao pescoço e o azul gelado vai descendo pela pele, com a temperatura caindo no visor.
+A capa mostra a silhueta de uma mulher vista por uma câmera térmica, sem rosto e sem nada do corpo por dentro:
+ela começa quente (o fogacho), borrifa o spray no pescoço e o azul gelado desce pela pele, com a temperatura
+caindo no visor.
 
 O resto segue a identidade e a estrutura da loja atual: uma fonte só, a **Bricolage Grotesque** que a loja já usa
 (nada serifado), fundo branco, o verde-água dos botões da marca, logo no centro com o menu embaixo e a home na
@@ -60,17 +61,12 @@ site não aparece no Google. Para gerar localmente: `npm run build` e `npm run s
   16:9 (computador) e o 9:16 (celular), com fundo preto e sem texto. Ele entra no lugar da animação 3D e toca
   uma vez antes dos banners. Marque o segundo em que ela borrifa e o segundo em que termina de gelar: o
   termômetro e a palavra calor → frescor acompanham esses tempos. Os vídeos atuais (`preview/static/videos/`,
-  borrifo aos 2 s, frio aos 6 s) são o corpo holográfico que o Fabiano pediu, no estilo do short "Your Body Can
-  Boil Water": corpo de mulher translúcido com esqueleto, coração e veias, todo vermelho no calor; o jato de
-  névoa chega ao pescoço e a pele de fora fica azul, descendo até os pés, enquanto o interior continua quente.
-  Os quadros quente e frio foram gerados no Higgsfield (`preview/tools/holograma/`) e a animação entre eles é
-  feita por `preview/tools/holograma.py` (os comandos estão no início do arquivo), que também gera a capa
-  `.jpg`. Os geradores de vídeo do Higgsfield recusam o corpo anatômico (filtro de nudez), por isso a animação
-  é montada no código. Há uma versão B, de costas e em close com o spray na nuca (no estilo do short "Como o
-  corpo regula nossa temperatura?"), em `freshfemme-capa-b-desktop.mp4` e `freshfemme-capa-b-celular.mp4`
-  (borrifo aos 2 s, frio aos 6 s, quadros `holograma/*-costas-*.jpg`, nuca em `--neck 0.5,0.431` no
-  computador e `--neck 0.498,0.32` no celular). A página `/capa/` da prévia mostra A e B lado a lado para o
-  cliente escolher; para usar a B, envie esses dois arquivos no lugar dos da A. As versões anteriores saem de `preview/tools/silhueta.py` (silhueta térmica) e
+  borrifo aos 2 s, frio aos 6 s) são a silhueta que o Fabiano pediu em dezembro: a ideia do primeiro modelo da
+  capa, trocando o boneco por uma mulher sem rosto. Saem da própria cena 3D do tema (`theme/assets/thermal.js`),
+  gravada quadro a quadro por `preview/tools/avatar.mjs` (o comando está no início do arquivo); sem vídeo
+  enviado, a capa mostra a mesma cena ao vivo. A página `/capa/` da prévia mostra os dois vídeos sozinhos. As
+  versões anteriores saem de `preview/tools/holograma.py` (corpo translúcido com esqueleto e órgãos, recusado
+  porque dava medo), `preview/tools/silhueta.py` (silhueta térmica) e
   `preview/tools/termico.py` (foto colorida com cara de câmera térmica). Fundos que não são pretos somem num
   degradê nas bordas da capa.
 - **Vídeos de prova**: na seção *Vídeo e provas reais*, cada bloco *Vídeo de prova* aceita um link do YouTube,

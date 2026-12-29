@@ -18,7 +18,8 @@
         </div>
 
         <div class="story__stage" data-tilt="7">
-          <span class="story__halo" aria-hidden="true"></span>
+          <span class="story__halo" data-story-hot aria-hidden="true"></span>
+          <span class="story__halo story__halo--cold" data-story-cold aria-hidden="true"></span>
           <div class="story__photo">
             {%- if image != blank -%}
               {%- assign image_alt = image.alt | default: product.title -%}
@@ -26,6 +27,8 @@
             {%- else -%}
               {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
+            <span class="story__tint" data-story-hot aria-hidden="true"></span>
+            <span class="story__tint story__tint--cold" data-story-cold aria-hidden="true"></span>
           </div>
           <span class="story__mist" aria-hidden="true">
             {%- for i in (1..14) -%}<i style="--k: {{ i }}"></i>{%- endfor -%}

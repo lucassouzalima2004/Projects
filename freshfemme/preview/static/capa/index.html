@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Capa FreshFemme: A ou B</title>
+<title>Capa FreshFemme</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
@@ -28,20 +28,12 @@
   .opt { padding: 40px 0; border-top: 1px solid var(--line); }
   .opt:first-of-type { border-top: 0; }
   .opt__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
-  .opt__tag {
-    display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-    background: var(--text); color: var(--night); font-weight: 700; font-size: 1.2rem; margin-bottom: 12px;
-  }
   .opt__title { font-size: clamp(24px, 3vw, 36px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
-  .opt__text { margin-top: 8px; max-width: 620px; color: var(--muted); }
-  .opt__ref { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
-  .opt__ref a { color: var(--text); text-underline-offset: 3px; }
   .live {
     display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px;
     background: var(--text); color: var(--night); font-weight: 600; text-decoration: none; white-space: nowrap;
   }
   .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #2fd27a; }
-  .soon { color: var(--muted); font-size: 0.95rem; }
 
   .screens { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
   .screen { position: relative; background: #000; border: 1px solid var(--line); overflow: hidden; }
@@ -68,50 +60,22 @@
 <body>
   <header class="intro wrap">
     <h1>Capa da FreshFemme:<br>do <span class="h">calor</span> ao <span class="c">frescor</span></h1>
-    <p>Duas versões no estilo dos vídeos que você mandou. Nas duas o corpo começa todo vermelho, por fora e por
-      dentro (o fogacho); o spray chega ao pescoço e a pele de fora fica azul, descendo pelo corpo, enquanto o
-      interior continua quente. É só escolher A ou B.</p>
+    <p>O avatar voltou para a ideia do primeiro modelo, agora em silhueta de mulher: sem rosto, sem expressão e sem
+      nada do corpo por dentro. Ela começa no fogacho, borrifa o spray no pescoço e o frescor desce pelo corpo.</p>
   </header>
 
   <main class="wrap">
     <section class="opt" aria-labelledby="a-title">
       <div class="opt__head">
-        <div>
-          <span class="opt__tag" aria-hidden="true">A</span>
-          <h2 class="opt__title" id="a-title">De frente, corpo inteiro</h2>
-          <p class="opt__text">O corpo todo à mostra: esqueleto, coração e veias. O jato de névoa toca o pescoço e o
-            azul desce até os pés.</p>
-          <p class="opt__ref">Referência: <a href="https://youtube.com/shorts/e27Zlce8Moc" target="_blank" rel="noopener">Your Body Can Boil Water</a></p>
-        </div>
-        <a class="live" href="/">Ver no site, já no ar</a>
+        <h2 class="opt__title" id="a-title">Silhueta com o spray na mão</h2>
+        <a class="live" href="/">Ver no site</a>
       </div>
       <div class="screens">
         <div class="screen screen--phone"><span class="screen__label">Celular</span>
-          <video muted loop playsinline preload="none" poster="/preview/videos/freshfemme-capa-celular.jpg" data-src="/preview/videos/freshfemme-capa-celular.mp4" aria-label="Versão A no celular"></video>
+          <video muted loop playsinline preload="none" poster="/preview/videos/freshfemme-capa-celular.jpg" data-src="/preview/videos/freshfemme-capa-celular.mp4" aria-label="Capa no celular"></video>
         </div>
         <div class="screen screen--desk"><span class="screen__label">Computador</span>
-          <video muted loop playsinline preload="none" poster="/preview/videos/freshfemme-capa-desktop.jpg" data-src="/preview/videos/freshfemme-capa-desktop.mp4" aria-label="Versão A no computador"></video>
-        </div>
-      </div>
-    </section>
-
-    <section class="opt" aria-labelledby="b-title">
-      <div class="opt__head">
-        <div>
-          <span class="opt__tag" aria-hidden="true">B</span>
-          <h2 class="opt__title" id="b-title">De costas, spray na nuca</h2>
-          <p class="opt__text">Mais perto: cabeça, nuca e costas, com a coluna e os nervos brilhando. O jato bate na nuca,
-            onde a cliente usa o spray, e o azul desce pelas costas.</p>
-          <p class="opt__ref">Referência: <a href="https://youtube.com/shorts/u6bCx3JDzB4" target="_blank" rel="noopener">Como o corpo regula nossa temperatura?</a></p>
-        </div>
-        <span class="soon">Entra no site se for a escolhida</span>
-      </div>
-      <div class="screens">
-        <div class="screen screen--phone"><span class="screen__label">Celular</span>
-          <video muted loop playsinline preload="none" poster="/preview/videos/freshfemme-capa-b-celular.jpg" data-src="/preview/videos/freshfemme-capa-b-celular.mp4" aria-label="Versão B no celular"></video>
-        </div>
-        <div class="screen screen--desk"><span class="screen__label">Computador</span>
-          <video muted loop playsinline preload="none" poster="/preview/videos/freshfemme-capa-b-desktop.jpg" data-src="/preview/videos/freshfemme-capa-b-desktop.mp4" aria-label="Versão B no computador"></video>
+          <video muted loop playsinline preload="none" poster="/preview/videos/freshfemme-capa-desktop.jpg" data-src="/preview/videos/freshfemme-capa-desktop.mp4" aria-label="Capa no computador"></video>
         </div>
       </div>
     </section>
@@ -120,14 +84,15 @@
   <footer class="how wrap">
     <p><b>No site, a capa faz assim:</b></p>
     <ol>
-      <li>0 s: o corpo está todo vermelho e o termômetro marca 38,4 °C, "calor".</li>
-      <li>2 s: o jato de névoa chega ao pescoço.</li>
-      <li>2 a 6 s: a pele de fora fica azul, descendo pelo corpo; o termômetro cai para 31,2 °C, "frescor".</li>
+      <li>0 s: a silhueta está quente e o termômetro marca 38,4 °C, "calor".</li>
+      <li>2 s: ela borrifa o spray no pescoço.</li>
+      <li>2 a 6 s: o azul do frescor desce pelo corpo; o termômetro cai para 31,2 °C, "frescor".</li>
       <li>Depois a capa passa para os banners de promoção.</li>
     </ol>
     <p class="note">*Representação artística do efeito refrescante.</p>
   </footer>
 
+<script src="/assets/video-ios.js"></script>
 <script>
   // só baixa e toca o vídeo que está na tela (economiza dados no celular)
   (() => {

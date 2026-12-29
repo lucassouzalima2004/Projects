@@ -153,7 +153,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .btn--light { --btn-bg: #fff; --btn-fg: var(--c-ink); --btn-fill: var(--c-mint); }
 .btn--outline { --btn-bg: transparent; --btn-fg: currentColor; --btn-fill: var(--c-ink); border-color: var(--c-line-strong); }
 .btn--outline:hover { --btn-fg: #fff; color: #fff; border-color: var(--c-ink); }
-.btn--ghost-light { --btn-bg: rgb(255 255 255 / 0.06); --btn-fg: #fff; --btn-fill: #fff; border-color: rgb(255 255 255 / 0.28); backdrop-filter: blur(8px); }
+.btn--ghost-light { --btn-bg: rgb(20 22 28 / 0.55); --btn-fg: #fff; --btn-fill: #fff; border-color: rgb(255 255 255 / 0.28); }
 .btn--ghost-light:hover { color: var(--c-ink); }
 .btn--thermal {
   --btn-bg: #fff; --btn-fg: var(--c-ink); --btn-fill: var(--c-ice);
@@ -368,7 +368,7 @@ html:has([data-header-tone='dark']) .header-wrap .icon-button:hover { background
   position: fixed; inset: 0; z-index: 60; visibility: hidden; pointer-events: none;
 }
 .drawer.is-open { visibility: visible; pointer-events: auto; }
-.drawer__overlay { position: absolute; inset: 0; background: rgb(5 7 12 / 0.45); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.5s var(--ease-out); }
+.drawer__overlay { position: absolute; inset: 0; background: rgb(5 7 12 / 0.55); opacity: 0; transition: opacity 0.5s var(--ease-out); }
 .drawer.is-open .drawer__overlay { opacity: 1; }
 .drawer__panel {
   position: absolute; top: 0; bottom: 0; width: min(440px, 100vw); background: var(--c-paper);
@@ -414,7 +414,7 @@ html:has([data-header-tone='dark']) .header-wrap .icon-button:hover { background
 .card__form { width: 100%; }
 .card__add {
   pointer-events: auto; width: 100%; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: 999px; background: rgb(255 255 255 / 0.92); color: var(--c-ink); backdrop-filter: blur(10px);
+  border-radius: 999px; background: rgb(255 255 255 / 0.96); color: var(--c-ink);
   font-weight: 600; font-size: 0.9rem; box-shadow: var(--shadow-sm);
   transition: transform 0.5s var(--ease-out), opacity 0.4s, background-color 0.3s, color 0.3s;
 }
@@ -574,6 +574,7 @@ html.js[data-animations] [data-reveal='words'].is-visible .word > span { transfo
   html.js[data-animations] [data-reveal], html.js[data-animations] [data-reveal='words'] .word > span { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
 }
 
+.is-away, .is-away > i { animation-play-state: paused !important; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }

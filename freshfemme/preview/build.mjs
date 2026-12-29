@@ -16,6 +16,8 @@ const SITE_URL = (process.env.SITE_URL || 'http://localhost:4000').replace(/\/$/
 const VERSION = Date.now().toString(36);
 
 const write = (rel, content) => {
+  // vídeo e pôster da capa com a versão no endereço: quem já abriu a prévia não fica com o vídeo antigo guardado
+  if (rel.endsWith('.html')) content = String(content).replace(/(\/preview\/videos\/[\w-]+\.(?:mp4|jpg))(\?)?/g, (_, u, q) => `${u}?v=${VERSION}${q ? '&' : ''}`);
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);

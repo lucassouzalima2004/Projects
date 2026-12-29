@@ -1,7 +1,7 @@
 /*
  * FreshFemme — cena térmica da capa.
  *
- * Um busto feminino em 3D (ray marching de SDF) visto por uma "câmera térmica":
+ * Uma silhueta de mulher em 3D, sem rosto (ray marching de SDF) visto por uma "câmera térmica":
  * começa quente (vermelho/amarelo), a mão borrifa o spray no pescoço e uma frente
  * gelada azul desce pelo corpo. Sem imagens: tudo é desenhado no shader, então
  * não aparece tom de pele, só temperatura.
@@ -28,6 +28,7 @@ uniform float uPitch;
 uniform float uBreath;
 uniform float uFl;
 uniform float uTargetY;
+uniform float uSensor;  // granulação e varredura de câmera (1 ao vivo, 0 no vídeo renderizado)
 
 #define PI 3.14159265
 
@@ -73,32 +74,25 @@ float gTorso; float gArms; float gHead;
 
 vec2 map(vec3 p){
   float br = uBreath;
-  // cabeça: crânio + rosto afinando para o queixo
-  float cran = sdEllipsoid(p - vec3(0.0, 1.603, -0.012), vec3(0.074, 0.094, 0.093));
-  vec3 fp = p - vec3(0.0, 1.553, 0.028);
-  fp.x *= 1.0 + max(0.0, -fp.y) * 3.2;
-  float face = sdEllipsoid(fp, vec3(0.062, 0.083, 0.066));
-  float head = smin(cran, face, 0.04);
-  head = smin(head, sdCapsule(p, vec3(0.0, 1.585, 0.088), vec3(0.0, 1.553, 0.104), 0.011), 0.016); // nariz
-  head = smax(head, -(length(p - vec3( 0.029, 1.595, 0.1)) - 0.012), 0.014);                         // olhos
-  head = smax(head, -(length(p - vec3(-0.029, 1.595, 0.1)) - 0.012), 0.014);
-  float ears = min(sdEllipsoid(p - vec3(0.074, 1.575, -0.01), vec3(0.012, 0.024, 0.016)),
-                   sdEllipsoid(p - vec3(-0.074, 1.575, -0.01), vec3(0.012, 0.024, 0.016)));
-  head = smin(head, ears, 0.01);
+  // cabeça lisa de manequim: só o contorno, sem olhos, nariz, boca nem orelhas
+  float cran = sdEllipsoid(p - vec3(0.0, 1.612, -0.014), vec3(0.069, 0.084, 0.084));
+  vec3 fp = p - vec3(0.0, 1.565, 0.016);
+  fp.x *= 1.0 + max(0.0, -fp.y) * 3.6;
+  float head = smin(cran, sdEllipsoid(fp, vec3(0.057, 0.082, 0.062)), 0.05);
 
   // pescoço e trapézio
-  float neck = sdRoundCone(p, vec3(0.0, 1.36, -0.022), vec3(0.0, 1.535, -0.018), 0.05, 0.041);
-  float trapL = sdCapsule(p, vec3(-0.045, 1.405, -0.03), vec3(-0.158, 1.345, -0.018), 0.035);
-  float trapR = sdCapsule(p, vec3( 0.045, 1.405, -0.03), vec3( 0.158, 1.345, -0.018), 0.035);
+  float neck = sdRoundCone(p, vec3(0.0, 1.35, -0.022), vec3(0.0, 1.54, -0.016), 0.043, 0.034);
+  float trapL = sdCapsule(p, vec3(-0.035, 1.392, -0.028), vec3(-0.142, 1.338, -0.016), 0.028);
+  float trapR = sdCapsule(p, vec3( 0.035, 1.392, -0.028), vec3( 0.142, 1.338, -0.016), 0.028);
 
   // tronco
-  float chest = sdEllipsoid(p - vec3(0.0, 1.225, -0.004), vec3(0.136, 0.165, 0.086 + br*0.003));
-  float delL  = length(p - vec3(-0.172, 1.315, -0.008)) - 0.049;
-  float delR  = length(p - vec3( 0.172, 1.315, -0.008)) - 0.049;
-  float waist = sdEllipsoid(p - vec3(0.0, 1.03, -0.006), vec3(0.108, 0.16, 0.077));
-  float hips  = sdEllipsoid(p - vec3(0.0, 0.85, -0.012), vec3(0.158, 0.14, 0.1));
-  float bust  = smin(sdEllipsoid(p - vec3(-0.06, 1.185, 0.055 + br*0.002), vec3(0.056, 0.052, 0.046)),
-                     sdEllipsoid(p - vec3( 0.06, 1.185, 0.055 + br*0.002), vec3(0.056, 0.052, 0.046)), 0.04);
+  float chest = sdEllipsoid(p - vec3(0.0, 1.235, -0.006), vec3(0.122, 0.15, 0.078 + br*0.003));
+  float delL  = length(p - vec3(-0.156, 1.316, -0.01)) - 0.041;
+  float delR  = length(p - vec3( 0.156, 1.316, -0.01)) - 0.041;
+  float waist = sdEllipsoid(p - vec3(0.0, 1.03, -0.006), vec3(0.086, 0.16, 0.066));
+  float hips  = sdEllipsoid(p - vec3(0.0, 0.82, -0.014), vec3(0.16, 0.15, 0.1));
+  float bust  = smin(sdEllipsoid(p - vec3(-0.055, 1.192, 0.05 + br*0.002), vec3(0.053, 0.053, 0.048)),
+                     sdEllipsoid(p - vec3( 0.055, 1.192, 0.05 + br*0.002), vec3(0.053, 0.053, 0.048)), 0.03);
   float torso = smin(chest, smin(trapL, trapR, 0.05), 0.06);
   torso = smin(torso, smin(delL, delR, 0.02), 0.045);
   torso = smin(torso, waist, 0.12);
@@ -106,17 +100,17 @@ vec2 map(vec3 p){
   torso = smin(torso, bust, 0.05);
   float body = smin(torso, neck, 0.05);
 
-  // braço da esquerda (da tela) descansando
-  float armL = sdRoundCone(p, vec3(-0.172, 1.302, -0.012), vec3(-0.176, 1.05, -0.04), 0.043, 0.032);
-  armL = smin(armL, sdRoundCone(p, vec3(-0.176, 1.05, -0.04), vec3(-0.158, 0.81, 0.02), 0.031, 0.025), 0.025);
+  // braço da esquerda (da tela) descansando, um pouco afastado da cintura
+  float armL = sdRoundCone(p, vec3(-0.158, 1.306, -0.012), vec3(-0.192, 1.07, -0.035), 0.036, 0.026);
+  armL = smin(armL, sdRoundCone(p, vec3(-0.192, 1.07, -0.035), vec3(-0.186, 0.82, 0.02), 0.026, 0.018), 0.03);
 
   // braço da direita levantado, mão fechada no frasco
-  vec3 elbow = vec3(0.275, 1.11, 0.1);
-  vec3 wrist = vec3(0.196, 1.392, 0.104);
-  float armR = sdRoundCone(p, vec3(0.178, 1.302, -0.01), elbow, 0.043, 0.032);
-  armR = smin(armR, sdRoundCone(p, elbow, wrist, 0.03, 0.023), 0.025);
+  vec3 elbow = vec3(0.262, 1.125, 0.085);
+  vec3 wrist = vec3(0.19, 1.392, 0.104);
+  float armR = sdRoundCone(p, vec3(0.16, 1.306, -0.01), elbow, 0.036, 0.026);
+  armR = smin(armR, sdRoundCone(p, elbow, wrist, 0.026, 0.0165), 0.03);
   vec3 bq = bottleLocal(p);
-  float fist = sdEllipsoid(bq - vec3(0.004, -0.036, 0.004), vec3(0.03, 0.04, 0.03));
+  float fist = sdEllipsoid(bq - vec3(0.004, -0.036, 0.004), vec3(0.026, 0.037, 0.027));
   float fingers = sdCapsule(bq, vec3(-0.022, -0.05, 0.02), vec3(0.016, -0.05, 0.024), 0.0095);
   fingers = min(fingers, sdCapsule(bq, vec3(-0.022, -0.03, 0.021), vec3(0.016, -0.03, 0.025), 0.0095));
   fingers = min(fingers, sdCapsule(bq, vec3(-0.021, -0.011, 0.02), vec3(0.015, -0.011, 0.024), 0.009));
@@ -130,24 +124,17 @@ vec2 map(vec3 p){
   float skin = smin(body, head, 0.022);
   skin = smin(skin, arms, 0.02);
 
-  // cabelo preso num coque, deixando o pescoço livre para o spray
-  vec3 cp = p - vec3(0.0, 1.614, -0.018);
-  float cap = sdEllipsoid(cp, vec3(0.085, 0.106, 0.104));
-  cap = smax(cap, p.z - (0.022 + max(0.0, p.y - 1.628) * 1.25) + abs(p.x) * 0.25, 0.022);
-  cap = smax(cap, -(p.y - 1.535 + p.z * 0.35), 0.02);
-  float bun = sdEllipsoid(p - vec3(0.0, 1.6, -0.125), vec3(0.058, 0.054, 0.05));
-  float hair = smin(cap, bun, 0.03);
-  // rabo de cavalo caindo pela frente do ombro esquerdo (da tela)
-  float tail = sdRoundCone(p, vec3(-0.06, 1.58, -0.07), vec3(-0.112, 1.42, 0.0), 0.034, 0.03);
-  tail = smin(tail, sdRoundCone(p, vec3(-0.112, 1.42, 0.0), vec3(-0.098, 1.3, 0.07), 0.03, 0.024), 0.03);
-  tail = smin(tail, sdRoundCone(p, vec3(-0.098, 1.3, 0.07), vec3(-0.075, 1.19, 0.095), 0.024, 0.008), 0.03);
-  hair = smin(hair, tail, 0.03);
-  hair += (noise(p * vec3(170.0, 40.0, 14.0)) - 0.5) * 0.0025;
+  // cabelo preso num coque alto, deixando o pescoço livre para o spray
+  vec3 cp = p - vec3(0.0, 1.622, -0.022);
+  float cap = sdEllipsoid(cp, vec3(0.077, 0.09, 0.093));
+  cap = smax(cap, p.z - (0.012 + max(0.0, p.y - 1.62) * 1.1), 0.02);
+  cap = smax(cap, -(p.y - 1.545 + p.z * 0.45), 0.02);
+  float bun = sdEllipsoid(p - vec3(0.0, 1.716, -0.068), vec3(0.047, 0.041, 0.045));
+  float hair = smin(cap, bun, 0.028);
 
   // frasco aerosol
-  float bottle = sdCylinderY(bq, 0.0185, 0.064) - 0.0015;
-  bottle = min(bottle, sdCylinderY(bq - vec3(0.0, 0.075, 0.0), 0.0135, 0.011) - 0.0015);
-  bottle = min(bottle, sdCylinderY(bq - vec3(0.0, 0.092, 0.0), 0.006, 0.006));
+  float bottle = sdCylinderY(bq, 0.015, 0.06) - 0.005;
+  bottle = smin(bottle, sdCylinderY(bq - vec3(0.0, 0.083, 0.0), 0.009, 0.013) - 0.004, 0.006);
 
   vec2 res = vec2(skin, 0.0);
   if (hair < res.x) res = vec2(hair, 1.0);
@@ -155,12 +142,8 @@ vec2 map(vec3 p){
   return res;
 }
 
-// quanto daquele ponto é roupa (borda suave)
-float clothAmount(vec3 p){
-  if (gTorso > min(gArms, gHead) + 0.006) return 0.0;
-  float neckline = 1.292 - 0.062 * (1.0 - smoothstep(0.0, 0.11, abs(p.x)));
-  return smoothstep(neckline + 0.008, neckline - 0.01, p.y);
-}
+// o tronco é um pouco menos quente que o colo e o rosto; passagem suave, sem linha de roupa
+float torsoAmount(vec3 p){ return smoothstep(1.36, 1.12, p.y) * smoothstep(0.24, 0.16, abs(p.x)); }
 
 vec3 calcNormal(vec3 p){
   const vec2 e = vec2(1.0, -1.0) * 0.0009;
@@ -221,7 +204,7 @@ void main(){
   vec3 rd = normalize(uv.x*rt + uv.y*up + fl*fw);
 
   // esfera envolvente para descartar o fundo rápido
-  vec3 bc = vec3(0.04, 1.25, 0.0); float brad = 0.6;
+  vec3 bc = vec3(0.04, 1.27, 0.0); float brad = 0.62;
   vec3 oc = ro - bc; float bb = dot(oc, rd); float cc = dot(oc, oc) - brad*brad; float hdisc = bb*bb - cc;
 
   float t = 0.0; float hit = -1.0; float mat = 0.0; float minD = 1e3; float minY = 2.0;
@@ -250,23 +233,21 @@ void main(){
     vec3 n = calcNormal(p);
     float ao = calcAO(p, n);
     float facing = clamp(dot(n, -rd), 0.0, 1.0);
-    float cloth = mat < 0.5 ? clothAmount(p) : 0.0;
+    float torso = mat < 0.5 ? torsoAmount(p) : 0.0;
 
     float temp = 0.73;
     if (mat > 0.5 && mat < 1.5) temp = 0.4;        // cabelo isola, aparece mais frio
     else if (mat > 1.5) temp = 0.12;               // frasco frio
-    temp = mix(temp, 0.61 + (noise(p * vec3(18.0, 46.0, 18.0)) - 0.5) * 0.06, cloth);
+    temp = mix(temp, 0.63, torso);
     // superfícies de lado emitem menos para a câmera
     temp *= mix(0.66, 1.0, pow(facing, 0.5));
     // dobras e cantos acumulam calor
-    if (mat < 0.5) temp += (1.0 - ao) * 0.14;
+    if (mat < 0.5) temp += (1.0 - ao) * 0.05;
     if (mat < 0.5) {
       vec3 q;
-      q = p - vec3(0.0, 1.565, 0.06);  temp += 0.07 * exp(-dot(q, q) * 280.0) * (1.0 - cloth);
+      q = p - vec3(0.0, 1.565, 0.06);  temp += 0.07 * exp(-dot(q, q) * 280.0);
       q = p - vec3(0.0, 1.43, 0.02);   temp += 0.1  * exp(-dot(q, q) * 320.0);
-      q = p - vec3(0.0, 1.28, 0.07);   temp += 0.06 * exp(-dot(q, q) * 140.0) * (1.0 - cloth);
-      q = vec3(abs(p.x) - 0.02, p.y - 1.594, p.z - 0.09); temp += 0.06 * exp(-dot(q, q) * 5000.0);
-      q = p - vec3(0.0, 1.548, 0.11); temp -= 0.035 * exp(-dot(q, q) * 3000.0);
+      q = p - vec3(0.0, 1.28, 0.07);   temp += 0.06 * exp(-dot(q, q) * 140.0);
     }
     // manchas orgânicas e tremulação do calor
     temp += (fbm(p*9.0 + vec3(0.0, uTime*0.12, 0.0)) - 0.5) * 0.08;
@@ -276,12 +257,12 @@ void main(){
     float cold = 0.0, edge = 0.0;
     if (mat < 0.5 || mat > 1.5) {
       vec3 d = p - SPRAY_TARGET;
-      float k = d.y < 0.0 ? 0.6 : 2.7;
+      float k = d.y < 0.0 ? 1.1 : 2.2;
       float dd = length(vec3(d.x*1.05, d.y*k, d.z));
-      float nn = (fbm(p*12.0 + vec3(0.0, uTime*0.5, 0.0)) - 0.5) * 0.14;
+      float nn = (fbm(p*12.0 + vec3(0.0, uTime*0.5, 0.0)) - 0.5) * 0.09;
       float r = uFront;
-      cold = (1.0 - smoothstep(r - 0.06, r + 0.012, dd + nn)) * uCold;
-      edge = exp(-pow((dd + nn - r) / 0.018, 2.0)) * smoothstep(0.0, 0.04, r) * uCold;
+      cold = (1.0 - smoothstep(r - 0.035, r + 0.012, dd + nn)) * uCold;
+      edge = exp(-pow((dd + nn - r) / 0.024, 2.0)) * smoothstep(0.0, 0.04, r) * uCold;
       if (mat > 1.5) cold = 0.0;
     } else {
       cold = uCold * smoothstep(0.4, 0.8, uFront) * 0.7;
@@ -290,13 +271,19 @@ void main(){
 
     // isotermas: linhas finas de mesma temperatura, seguem o volume do corpo
     float iso = fract(temp * 14.0);
-    float isoLine = smoothstep(0.08, 0.0, min(iso, 1.0 - iso)) * step(mat, 0.5) * 0.16 * smoothstep(1.45, 1.4, p.y);
+    float isoLine = smoothstep(0.08, 0.0, min(iso, 1.0 - iso)) * step(mat, 0.5) * 0.16 * uSensor * smoothstep(1.45, 1.4, p.y);
     vec3 hotCol = ironbow(temp) * (1.0 + isoLine);
     float ct = clamp(0.3 + (temp - 0.4) * 1.25 + facing * 0.18, 0.0, 1.0);
     vec3 coldCol = arctic(ct) * (1.0 + isoLine * 0.8);
     col = mix(hotCol, coldCol, cold);
-    float sparkle = step(0.94, hash(floor(p * 420.0) + floor(uTime * 8.0)));
-    col += vec3(0.6, 0.95, 1.0) * edge * (0.55 + sparkle * 0.9);
+    float sparkle = step(0.97, hash(floor(p * 420.0) + floor(uTime * 8.0)));
+    // a frente é gelo, não brasa: puxa para o branco-azulado em vez de somar luz ao laranja
+    col = mix(col, vec3(0.8, 0.97, 1.0), clamp(edge * (0.7 + sparkle), 0.0, 1.0));
+    if (mat > 1.5) {
+      // o frasco é o objeto gelado da cena: corpo azul e tampa clara, bem visível
+      float cap = smoothstep(0.066, 0.07, bottleLocal(p).y);
+      col = mix(vec3(0.05, 0.5, 0.78), vec3(0.8, 0.97, 1.0), cap) * (0.45 + 0.65 * facing);
+    }
     col += vec3(0.75, 1.0, 1.0) * impact * 0.8;
     // borda fria (rim) que dá volume no estado gelado
     col += vec3(0.5, 0.9, 1.0) * pow(1.0 - facing, 3.0) * cold * 0.35 * smoothstep(1.5, 1.44, p.y);
@@ -317,18 +304,18 @@ void main(){
     vec2 ab = B - A; float L2 = dot(ab, ab);
     float h = dot(uv - A, ab) / L2;
     vec2 perp = uv - (A + ab*clamp(h, 0.0, 1.3));
-    float w = mix(0.003, 0.045, clamp(h, 0.0, 1.3));
+    float w = mix(0.004, 0.062, clamp(h, 0.0, 1.3));
     float cone = smoothstep(w, 0.0, length(perp)) * smoothstep(-0.02, 0.08, h) * smoothstep(1.4, 0.75, h);
     float stream = noise2(vec2(h*10.0 - uTime*16.0, length(perp)*110.0));
     float drops = step(0.982, hash2(floor((uv + vec2(uTime*0.4, -uTime*0.12))*380.0))) * smoothstep(w*1.6, 0.0, length(perp)) * 2.0;
-    float m = (cone * (0.3 + 0.95*stream) + drops) * uSpray;
+    float m = (cone * (0.6 + 0.9*stream) + drops) * uSpray;
     col = mix(col, vec3(0.8, 0.98, 1.0), clamp(m, 0.0, 1.0) * 0.9);
     alpha = max(alpha, clamp(m, 0.0, 1.0));
   }
 
   // linhas de varredura e granulação de sensor
-  float scan = 0.95 + 0.05 * sin(frag.y * 1.7 + uTime * 6.0);
-  float grain = (hash2(frag + fract(uTime) * 91.7) - 0.5) * 0.045;
+  float scan = 1.0 - 0.05 * uSensor * (1.0 - sin(frag.y * 1.7 + uTime * 6.0));
+  float grain = (hash2(frag + fract(uTime) * 91.7) - 0.5) * 0.045 * uSensor;
   col = col * scan + grain * alpha;
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
@@ -341,13 +328,13 @@ void main(){
   const seg = (t, a, b) => clamp01((t - a) / (b - a));
 
   // linha do tempo de um ciclo (segundos)
-  const T = { spray: 1.6, front: 2.15, frontEnd: 7.4, hold: 10, rewarm: 11.6, loop: 12.4 };
+  const T = { spray: 1.8, front: 2.3, frontEnd: 6.4, hold: 10, rewarm: 11.6, loop: 12.4 };
   const FRONT_MAX = 0.82;
 
   function sample(t) {
     const spray = t > T.spray && t < T.spray + 1.6 ? Math.sin(seg(t, T.spray, T.spray + 1.6) * Math.PI) : 0;
     const fx = seg(t, T.front, T.frontEnd);
-    const front = (fx < 0.5 ? 2 * fx * fx : 1 - Math.pow(-2 * fx + 2, 2) / 2) * 0.35 * FRONT_MAX + (1 - Math.pow(1 - fx, 2)) * 0.65 * FRONT_MAX;
+    const front = Math.pow(fx, 1.1) * FRONT_MAX;
     const cold = t < T.hold ? (t > T.front ? 1 : 0) : 1 - easeInOut(seg(t, T.hold, T.rewarm));
     let phase = 'hot';
     if (t >= T.spray && t < T.front + 0.5) phase = 'spraying';
@@ -369,6 +356,7 @@ void main(){
       this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.pointer = { x: 0, y: 0, tx: 0, ty: 0 };
       this.quality = 1;
+      this.sensor = 1;
       this.visible = true;
       this.phase = '';
       this.start = performance.now();
@@ -417,7 +405,7 @@ void main(){
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       this.u = {};
-      ['uRes', 'uTime', 'uFront', 'uCold', 'uSpray', 'uYaw', 'uPitch', 'uBreath', 'uFl', 'uTargetY'].forEach((n) => {
+      ['uRes', 'uTime', 'uFront', 'uCold', 'uSpray', 'uYaw', 'uPitch', 'uBreath', 'uFl', 'uTargetY', 'uSensor'].forEach((n) => {
         this.u[n] = gl.getUniformLocation(prog, n);
       });
       gl.clearColor(0, 0, 0, 0);
@@ -509,6 +497,7 @@ void main(){
       gl.uniform1f(this.u.uBreath, Math.sin(elapsed * 1.6));
       gl.uniform1f(this.u.uFl, this.fl);
       gl.uniform1f(this.u.uTargetY, this.targetY);
+      gl.uniform1f(this.u.uSensor, this.sensor);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       this.setPhase(s.phase);
       const temp = this.hot + (this.coldTemp - this.hot) * s.coolness + (s.coolness < 0.02 ? Math.sin(elapsed * 2.3) * 0.08 : 0);
@@ -593,8 +582,9 @@ void main(){
       this.render(0);
       if (this.reduced) return; // fica no primeiro quadro, sem tocar
       root.addEventListener('thermal:restart', () => {
-        video.currentTime = 0;
         this.render(0);
+        if (this.clock) return this.runClock();
+        video.currentTime = 0;
         this.play();
       });
       if ('IntersectionObserver' in window) {
@@ -608,9 +598,26 @@ void main(){
     }
 
     play() {
-      if (!this.visible || this.video.ended) return;
+      if (!this.visible || this.clock || this.video.ended) return;
       const p = this.video.play();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') this.runClock(); });
+    }
+
+    // Modo Pouca Energia do iPhone: o video-ios.js mostra o MP4 como imagem animada e o vídeo não avisa o tempo;
+    // este relógio mantém o termômetro andando e passa a capa para os banners no fim
+    runClock() {
+      const length = this.video.duration || this.clockLength || 8;
+      this.clockLength = length;
+      const start = performance.now();
+      this.clock = start;
+      const step = (now) => {
+        if (this.clock !== start) return;
+        const t = Math.min(length, Math.max(0, (now - start) / 1000));
+        this.render(t);
+        if (t < length) requestAnimationFrame(step);
+        else this.root.dispatchEvent(new CustomEvent('thermal:ended'));
+      };
+      requestAnimationFrame(step);
     }
 
     tick() {
