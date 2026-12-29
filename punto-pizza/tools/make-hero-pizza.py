@@ -48,4 +48,5 @@ circ.putalpha(mask.resize((S, S), Image.LANCZOS).filter(ImageFilter.GaussianBlur
 out.mkdir(parents=True, exist_ok=True)
 for size, name in [(900, 'margherita-spin.webp'), (720, 'margherita-spin-720.webp'), (560, 'margherita-spin-560.webp')]:
     circ.resize((size, size), Image.LANCZOS).save(out / name, quality=76, method=6)
+    circ.resize((size, size), Image.LANCZOS).save(out / f'margherita-spin-{size}.avif', quality=57, speed=2)  # pillow 11.3+
     print('ok', out / name)

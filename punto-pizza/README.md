@@ -93,7 +93,7 @@ Em 22/12 ele mandou uma lista grande (feita com o Claude dele, "sostituisce i pr
   "Prenota dalle 17:00 · pizze dalle 18:30"; 17:00–18:30 "Prenotazioni aperte · pizze dalle 18:30"; aberto "Aperto ora · fino alle 21:30"
   (sábado 22:00); fechado "Chiuso · riapre …". Dias fechados fora da regra ficam em `CONFIG.closedDates` (hoje só `2026-12-25`).
 - **Aviso das festas** ("25 dicembre chiuso…"): elementos com `data-until="2027-01-02"` somem sozinhos nesse dia (pode apagar do HTML depois).
-- **35 preços** novos (menu, carrossel da home e o bloco `Menu` do `<head>`), **Zucchina al tartufo** e **Bosco cremoso** (sem foto, até o Carlos mandar),
+- **35 preços** novos (menu, carrossel da home e o bloco `Menu` do `<head>`), **Zucchina al tartufo** e **Bosco cremoso**,
   seção **Menu Combo** no topo do menu e os **acréscimos das massas** nos cartões dos impastos.
 - **Contadores do menu** (abas e filtros): o `app.js` conta sozinho o que está na página (antes estavam errados).
 - **Zonas**: saiu Borgo Venezia; tabela com custo e pedido mínimo por zona na `/consegna/`, a mesma lista na home e no FAQ, e a pergunta nova "Quanto costa la consegna?".
@@ -108,9 +108,18 @@ Em 22/12 ele mandou uma lista grande (feita com o Claude dele, "sostituisce i pr
   brie, prosciutto cotto, würstel, ingredientes da Giulietta/Golosa/Bontà, "Punto Pizza su Facebook", aviso de glúten nas massas.
 - **http e www** redirecionam (301) para `https://puntopizzaverona.it`: o workflow agora publica um Worker pequeno na frente das páginas
   (`worker.js` gerado no passo "Montar o site"; fotos, CSS e fontes não passam por ele).
-- **Privacy**: rascunho em `tools/bozze/privacy-bozza.html` (não vai para o ar). Só publicar depois do OK do Carlos com os dados que faltam
-  (razão social, e-mail de privacidade, quem cuida do app). Aí vira `/privacy/` com link no rodapé.
 - Cópia do site antes das mudanças: tag `sito-prima-22-12-2026` no Git.
+
+Em 23/12 ele respondeu com o OK e as correções (feitas em 29/12):
+
+- **Privacy** em `/privacy/`, com link no rodapé de todas as páginas. Gerada por `tools/privacy.py` (texto e data ficam lá; rode de novo depois de mudar
+  o cabeçalho ou o rodapé da consegna). O ponto novo "Ordini al telefono" é o 7; diritti e modifiche viraram 8 e 9. O rascunho antigo ficou em `tools/bozze/`.
+  O texto diz que o site **não tem cookies, anúncios nem rastreadores** (testado no Chrome em todas as páginas): se um dia entrar Google Ads, pixel, CRM
+  ou formulário, a privacy muda **antes**.
+- **P.IVA** sem "e C.F." no rodapé e no contatti.
+- **Zucchina al tartufo** e **Bosco cremoso** com foto; ingredientes do Bosco cremoso.
+- **Versão mais leve**: a Bricolage foi dividida em dois arquivos (títulos e texto, 65 KB em vez de 119) e a pizza do topo vai em AVIF no tamanho certo da tela.
+  O desenho é o mesmo. Cópia de antes: tag `sito-prima-29-12-2026` no Git.
 
 ## O que tem no site
 
@@ -167,6 +176,8 @@ filtros, busca, "Scegli per me", abas, as zonas de entrega, nenhum link para o J
 - Cores: vermelho do logo, preto quente das fotos do menu (#0C0A09), **areia** no fundo (#E8DAC3, faixas em #DCCAAB, cartões em #F6EFE3)
   e o dourado dos cartazes dele (#EDB94A).
 - Fontes: **Bricolage Grotesque** (títulos condensados e textos) e **Instrument Serif** itálico nos destaques, dentro de `assets/fonts/`.
+  A Bricolage vai em dois arquivos, feitos do original `tools/src/bricolage.woff2` com o fonttools: `bricolage-titoli` (`varLib.instancer opsz=12:96 wdth=80 wght=750`,
+  usada até 90% de `font-stretch`) e `bricolage-testo` (`opsz=16 wdth=100 wght=400:800`). Trocou um deles? Use nome novo: o navegador guarda por um ano.
 
 ## Antes de mostrar ao Carlos: o que confirmar
 
@@ -186,8 +197,8 @@ filtros, busca, "Scegli per me", abas, as zonas de entrega, nenhum link para o J
 - [ ] **"Chi siamo"**: texto curto feito só com o que sabemos. Pedir a história dele e, se quiser, uma foto dele.
 - [ ] **Facebook** `facebook.com/puntopizzadaCarlo` (de um guia para celíacos) e **Instagram** `@puntopizzaverona`: confirmar.
 - [ ] **Formas de pagamento** e **WhatsApp**: não estão no site. Perguntar se quer.
-- [ ] **Fotos** da Zucchina al tartufo e do Bosco cremoso, e os **ingredientes do Bosco cremoso** (hoje só a frase que ele mandou).
-- [ ] **Privacy**: dados que faltam e OK do texto (ver `tools/bozze/`).
+- [x] **Fotos** da Zucchina al tartufo e do Bosco cremoso, e **ingredientes do Bosco cremoso** (Carlos, 23/12).
+- [x] **Privacy**: dados e OK do texto (Carlos, 23/12).
 - [ ] **Search Console**: enviar o sitemap e pedir indexação (precisa do acesso de proprietário).
 
 ## Como editar
@@ -217,7 +228,7 @@ ele lê o menu do app, baixa as fotos novas e refaz `menu/index.html`.
 
 A pizza do topo é a foto da margherita que o Carlos mandou (`tools/src/margherita-carlos.jpg`). Como a foto foi tirada de lado,
 o script `tools/make-hero-pizza.py` acha a borda da pizza, "endireita" a imagem até virar um círculo visto de cima e recorta o fundo
-(`assets/img/hero/margherita-spin.webp` e a versão menor `-560`). No site, o CSS inclina o prato de novo e gira só a pizza
+(`assets/img/hero/margherita-spin.webp`, as versões menores `-560` e `-720`, e as mesmas em AVIF, que são as que o site usa quase sempre). No site, o CSS inclina o prato de novo e gira só a pizza
 (uma volta a cada 48 s, mais um pouco com a rolagem), como num prato giratório. As folhas de manjericão (`assets/img/hero/basilico-*.webp`)
 são recortes da mesma foto.
 
@@ -288,6 +299,7 @@ punto-pizza/
 ├── senza-glutine/index.html      sem glúten
 ├── consegna/index.html           entrega e retirada
 ├── contatti/index.html           quem somos e contatos
+├── privacy/index.html            informativa sulla privacy (gerada por tools/privacy.py)
 ├── 404.html                      página "não encontrada"
 ├── _headers                      cabeçalhos do Cloudflare (noindex na prévia, cache)
 ├── assets/css/styles.css         visual (cores e fontes no topo)
