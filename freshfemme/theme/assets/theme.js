@@ -955,7 +955,7 @@
       const pauseBtn = $('[data-slider-pause]', el);
       if (!track || slides.length < 2) return;
       const interval = (parseFloat(el.dataset.interval) || 5) * 1000;
-      // o frio leva 7,4 s para descer pelo corpo todo (linha do tempo em thermal.js)
+      // tempo da capa enquanto a duração do vídeo não chega
       const thermalTime = (7.4 + (parseFloat(el.dataset.thermalHold) || 0)) * 1000;
       let index = 0;
       let timer = 0;

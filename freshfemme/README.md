@@ -1,7 +1,7 @@
 # FreshFemme Thermal — tema Shopify
 
 Tema novo para a loja [freshfemme.com.br](https://freshfemme.com.br), feito do zero para a Shopify (Online Store 2.0).
-A capa mostra a silhueta de uma mulher vista por uma câmera térmica, sem rosto e sem nada do corpo por dentro:
+A capa mostra uma mulher vista por uma câmera térmica, sem mostrar o rosto e sem nada do corpo por dentro:
 ela começa quente (o fogacho), borrifa o spray no pescoço e o azul gelado desce pela pele, com a temperatura
 caindo no visor.
 
@@ -58,13 +58,14 @@ site não aparece no Google. Para gerar localmente: `npm run build` e `npm run s
   Vêm os 6 banners atuais da loja. Para ficarem nítidos, gere as novas artes em **2400 × 750** (computador)
   e **1080 × 1500** (celular), com o texto longe das bordas: os do celular hoje têm só 345 px de largura.
 - **Vídeo da mulher na capa** (quando estiver pronto): em *Capa térmica → Vídeo da mulher*, escolha o vídeo
-  16:9 (computador) e o 9:16 (celular), com fundo preto e sem texto. Ele entra no lugar da animação 3D e toca
+  16:9 (computador) e o 9:16 (celular), com fundo preto e sem texto. Ele toca
   uma vez antes dos banners. Marque o segundo em que ela borrifa e o segundo em que termina de gelar: o
   termômetro e a palavra calor → frescor acompanham esses tempos. Os vídeos atuais (`preview/static/videos/`,
-  borrifo aos 2 s, frio aos 6 s) são a silhueta que o Fabiano pediu em dezembro: a ideia do primeiro modelo da
-  capa, trocando o boneco por uma mulher sem rosto. Saem da própria cena 3D do tema (`theme/assets/thermal.js`),
-  gravada quadro a quadro por `preview/tools/avatar.mjs` (o comando está no início do arquivo); sem vídeo
-  enviado, a capa mostra a mesma cena ao vivo. A página `/capa/` da prévia mostra os dois vídeos sozinhos. As
+  borrifo aos 2 s, frio aos 6 s) são a mulher em câmera térmica
+  que o Fabiano pediu em dezembro: a ideia do primeiro modelo da capa, trocando o boneco por uma mulher sem
+  mostrar o rosto (ela está virada). O quadro de base foi gerado no Higgsfield (`preview/tools/mulher/`) e a
+  animação é feita por `preview/tools/mulher.py` (os comandos estão no início do arquivo). Sem vídeo enviado, a
+  capa mostra a mesma mulher parada. A página `/capa/` da prévia mostra os dois vídeos sozinhos. As
   versões anteriores saem de `preview/tools/holograma.py` (corpo translúcido com esqueleto e órgãos, recusado
   porque dava medo), `preview/tools/silhueta.py` (silhueta térmica) e
   `preview/tools/termico.py` (foto colorida com cara de câmera térmica). Fundos que não são pretos somem num
@@ -89,7 +90,7 @@ site não aparece no Google. Para gerar localmente: `npm run build` e `npm run s
 
 **Página inicial** (todas as seções podem ser reordenadas, duplicadas ou removidas no editor):
 
-- **Capa térmica 3D com banners** — WebGL desenhado em código (não usa foto, então não aparece tom de pele).
+- **Capa térmica com banners** — a mulher em câmera térmica, em vídeo (não aparece tom de pele nem rosto).
   A mulher borrifa o spray, o frio desce pelo corpo e, quando ela termina de gelar, a capa passa sozinha para
   os banners de promoção (Natal, Ano Novo, kits…), com setas, bolinhas, botão de pausa e arrastar no celular.
   Em faixa, na proporção dos banners, com o cabeçalho escuro em cima; sem banners, volta a ser tela cheia.

@@ -66,7 +66,7 @@
 
       <div class="hero-thermal__stage">
         {%- if has_video -%}
-          {%- comment -%} vídeo gerado no lugar da cena 3D; o script toca só o do tamanho de tela certo {%- endcomment -%}
+          {%- comment -%} o script toca só o do tamanho de tela certo {%- endcomment -%}
           {%- if section.settings.video != blank -%}
             {{ section.settings.video | video_tag: muted: true, playsinline: true, preload: 'none', class: 'hero-thermal__video hero-thermal__video--desktop', image_size: '1600x' }}
           {%- endif -%}
@@ -74,7 +74,6 @@
             {{ section.settings.video_mobile | video_tag: muted: true, playsinline: true, preload: 'none', class: 'hero-thermal__video hero-thermal__video--mobile', image_size: '900x' }}
           {%- endif -%}
         {%- else -%}
-          <canvas class="hero-thermal__canvas" data-thermal-canvas aria-hidden="true"></canvas>
           {%- if section.settings.fallback_image != blank -%}
             {{ section.settings.fallback_image | image_url: width: 1400 | image_tag: class: 'hero-thermal__fallback', loading: 'eager', alt: '', widths: '700, 1000, 1400' }}
           {%- else -%}
@@ -224,7 +223,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Animação em 3D: a mulher aparece como numa câmera térmica, borrifa o spray no pescoço e o frio desce pelo corpo. Adicione blocos de Banner para a capa passar sozinha para as promoções depois que ela gela."
+      "content": "A mulher aparece como numa câmera térmica, borrifa o spray no pescoço e o frio desce pelo corpo. Adicione blocos de Banner para a capa passar sozinha para as promoções depois que ela gela."
     },
     {
       "type": "select",
@@ -261,8 +260,8 @@
     {
       "type": "image_picker",
       "id": "fallback_image",
-      "label": "Imagem para aparelhos sem 3D",
-      "info": "Opcional. Se vazio, o tema usa uma imagem própria da cena."
+      "label": "Imagem quando não há vídeo",
+      "info": "Opcional. Se vazio, o tema usa a imagem da própria mulher, parada."
     },
     {
       "type": "header",
@@ -270,7 +269,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Com um vídeo aqui, ele entra no lugar da animação 3D. Use fundo preto, sem texto: 16:9 no computador e 9:16 no celular. O termômetro e as cores acompanham os segundos marcados abaixo."
+      "content": "Sem vídeo, a capa mostra uma imagem parada. Use fundo preto, sem texto: 16:9 no computador e 9:16 no celular. O termômetro e as cores acompanham os segundos marcados abaixo."
     },
     { "type": "video", "id": "video", "label": "Vídeo no computador (16:9)" },
     { "type": "video", "id": "video_mobile", "label": "Vídeo no celular (9:16)", "info": "Se vazio, o celular usa o vídeo do computador." },

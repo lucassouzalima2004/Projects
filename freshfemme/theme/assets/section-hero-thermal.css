@@ -95,10 +95,8 @@
   opacity: var(--coolness);
 }
 
-/* palco do canvas */
+/* imagem quando não há vídeo */
 .hero-thermal__stage { position: relative; height: 64svh; min-height: 420px; margin-top: calc(var(--header-h) * 0.4); }
-.hero-thermal__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--ease-out); }
-.thermal--ready .hero-thermal__canvas { opacity: 1; }
 .hero-thermal__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
 .thermal--fallback .hero-thermal__fallback { display: block; }
 /* Vídeo da mulher. No computador o elemento tem a proporção do vídeo e fica no centro, para as bordas
@@ -124,7 +122,6 @@
     background: linear-gradient(to top, rgb(5 7 12 / 0.97) 0%, rgb(5 7 12 / 0.9) 36%, rgb(5 7 12 / 0.55) 56%, transparent 74%);
   }
 }
-.thermal--fallback .hero-thermal__canvas { display: none; }
 
 /* conteúdo */
 .hero-thermal__content {
